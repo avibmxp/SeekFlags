@@ -69,7 +69,7 @@
 }
 
 .emblem__logo {
-  width: min(72vw, 260px);
+  width: min(76vw, 280px);
   height: auto;
   animation: float-y 5.2s ease-in-out infinite;
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .35));
