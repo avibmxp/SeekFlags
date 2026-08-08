@@ -165,14 +165,6 @@
 .splash__start { animation: pulse-glow 1.9s ease-in-out infinite; }
 .splash__start:active { animation: none; }
 
-.splash__best {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(27, 79, 114, .34);
-}
-.splash__best strong { font-size: 1.15rem; }
-
 @media (min-width: 700px) {
   .splash { padding-block: 34px 40px; }
 }

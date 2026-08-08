@@ -1,0 +1,80 @@
+/* ============================================================
+   מסך סיכום המרוץ
+   ============================================================ */
+
+.result {
+  gap: 16px;
+  text-align: center;
+  justify-content: center;
+  padding-block-end: 8px;
+}
+
+.result__cheer {
+  font-size: clamp(1.7rem, 8vw, 2.2rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 3px 0 var(--berry-dark), 0 8px 18px rgba(27, 58, 75, .3);
+  animation: pop-in .55s var(--pop) both;
+}
+
+.result__score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 20px;
+  background: linear-gradient(160deg, #FFF9E6, #FFFFFF 65%);
+  animation: pop-in .5s var(--pop) .1s both;
+}
+
+.result__count {
+  font-size: clamp(3.6rem, 22vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--grass-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.result__count-label {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.result__points {
+  margin-block-start: 12px;
+  padding: 6px 16px;
+  border-radius: var(--r-pill);
+  background: #FFF0E4;
+  color: var(--orange-dark);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.result__best {
+  margin-block-start: 6px;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.result__best strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.result__note {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2px 0 var(--sun-dark);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.result__actions {
+  margin-block-start: auto;
+  padding-block-start: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: pop-in .5s var(--pop) .28s both;
+}
+.result__actions .btn--lg { width: 100%; }

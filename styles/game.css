@@ -16,6 +16,24 @@
 }
 .chip--round { background: rgba(255, 255, 255, .72); }
 
+/* חובה: .chip הוא inline-flex, ולכן גובר על [hidden] של הדפדפן */
+.chip[hidden] { display: none; }
+
+.chip--timer .chip__num { min-width: 1.8em; }
+
+/* עשר השניות האחרונות — אדום ופועם */
+.chip--timer.is-urgent {
+  background: var(--berry);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--berry-dark);
+  animation: tick-pulse 1s ease-in-out infinite;
+}
+
+@keyframes tick-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.13); }
+}
+
 /* התראה ויזואלית כשהניקוד משתנה */
 .chip.is-bump { animation: chip-bump .45s var(--pop); }
 @keyframes chip-bump {

@@ -16,7 +16,9 @@
 
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/splash.css">
+  <link rel="stylesheet" href="styles/modes.css">
   <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/result.css">
   <link rel="stylesheet" href="styles/success.css">
 </head>
 <body>
@@ -114,17 +116,58 @@
       <button class="btn btn--lg splash__start" id="btn-start" type="button">
         <span>התחל משחק!</span><span aria-hidden="true">▶</span>
       </button>
-      <p class="splash__best" id="splash-best" hidden>🏆 השיא שלך: <strong id="splash-best-num">0</strong></p>
     </div>
   </section>
 
-  <!-- ═══════════ מסך 2 — משחק ═══════════ -->
+  <!-- ═══════════ מסך 2 — בחירת מצב משחק ═══════════ -->
+  <section class="screen modes" id="screen-modes">
+    <header class="modes__head">
+      <h2 class="modes__title">איך בא לך לשחק? <span aria-hidden="true">🎮</span></h2>
+      <p class="modes__sub">בוחרים מצב — ויוצאים לדרך</p>
+    </header>
+
+    <div class="modes__list">
+      <button class="mode mode--calm" id="btn-mode-calm" type="button">
+        <span class="mode__icon" aria-hidden="true">🧘</span>
+        <span class="mode__text">
+          <span class="mode__title">לוקח את הזמן</span>
+          <span class="mode__desc">בלי לחץ — ולומדים על כל מדינה</span>
+        </span>
+        <span class="mode__best" id="best-calm" hidden>
+          <span aria-hidden="true">🏆</span><span class="sr-only">השיא שלך:</span>
+          <strong id="best-calm-num">0</strong>
+        </span>
+      </button>
+
+      <button class="mode mode--race" id="btn-mode-race" type="button">
+        <span class="mode__icon" aria-hidden="true">⏱️</span>
+        <span class="mode__text">
+          <span class="mode__title">מרוץ נגד הזמן</span>
+          <span class="mode__desc">60 שניות — כמה מדינות תספיקו?</span>
+        </span>
+        <span class="mode__best" id="best-race" hidden>
+          <span aria-hidden="true">🏆</span><span class="sr-only">השיא שלך:</span>
+          <strong id="best-race-num">0</strong>
+        </span>
+      </button>
+    </div>
+
+    <div class="modes__actions">
+      <button class="btn btn--ghost" id="btn-modes-back" type="button">
+        <span aria-hidden="true">‹</span> חזרה
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════ מסך 3 — משחק ═══════════ -->
   <section class="screen game" id="screen-game">
 
     <header class="game__bar">
       <span class="chip" title="ניקוד">⭐ <span class="chip__num" id="hud-score">0</span></span>
       <span class="chip" title="רצף הצלחות">🔥 <span class="chip__num" id="hud-streak">0</span></span>
       <span class="chip chip--round" title="מדינה נוכחית">🎯 <span class="chip__num" id="hud-round">1</span></span>
+      <span class="chip chip--correct" title="מדינות שניחשת נכון" hidden>✅ <span class="chip__num" id="hud-correct">0</span></span>
+      <span class="chip chip--timer" title="זמן שנותר" hidden>⏱️ <span class="chip__num" id="hud-time">60</span></span>
     </header>
 
     <div class="game__question">
@@ -201,7 +244,7 @@
     <p class="game__toast" id="toast" role="status" aria-live="polite"></p>
   </section>
 
-  <!-- ═══════════ מסך 3 — הצלחה ולמידה ═══════════ -->
+  <!-- ═══════════ מסך 4 — הצלחה ולמידה ═══════════ -->
   <section class="screen success" id="screen-success">
     <div class="success__head">
       <p class="success__cheer" id="success-cheer">כל הכבוד! 🎉</p>
@@ -231,7 +274,32 @@
       <button class="btn btn--lg btn--grass" id="btn-next" type="button">
         <span>למדינה הבאה</span><span aria-hidden="true">▶</span>
       </button>
-      <button class="btn btn--ghost" id="btn-home" type="button">🏠 חזרה לפתיחה</button>
+      <button class="btn btn--ghost" id="btn-home" type="button">🏠 בחירת משחק</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ מסך 5 — סיכום המרוץ ═══════════ -->
+  <section class="screen result" id="screen-result">
+    <p class="result__cheer" id="result-cheer">נגמר הזמן! ⏰</p>
+
+    <div class="result__score card">
+      <span class="result__count" id="result-count">0</span>
+      <span class="result__count-label">מדינות ניחשתם נכון</span>
+      <span class="result__points">
+        <span aria-hidden="true">⭐</span> <span id="result-score">0</span> נקודות
+      </span>
+      <span class="result__best">
+        <span aria-hidden="true">🏆</span> השיא שלך: <strong id="result-best-num">0</strong>
+      </span>
+    </div>
+
+    <p class="result__note" id="result-note" hidden>שיא חדש! 🎉</p>
+
+    <div class="result__actions">
+      <button class="btn btn--lg btn--grass" id="btn-race-again" type="button">
+        <span>עוד סיבוב!</span><span aria-hidden="true">🔁</span>
+      </button>
+      <button class="btn btn--ghost" id="btn-result-modes" type="button">🏠 בחירת משחק</button>
     </div>
   </section>
 

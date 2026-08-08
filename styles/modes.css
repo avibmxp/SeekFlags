@@ -1,0 +1,120 @@
+/* ============================================================
+   מסך בחירת מצב משחק
+   ============================================================ */
+
+.modes {
+  gap: 18px;
+  justify-content: center;
+  text-align: center;
+}
+
+.modes__head { animation: pop-in .5s var(--pop) .1s both; }
+
+.modes__title {
+  font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 3px 0 var(--sky-deep), 0 8px 18px rgba(27, 58, 75, .3);
+}
+
+.modes__sub {
+  margin-block-start: 6px;
+  font-size: 1.02rem;
+  color: #fff;
+  opacity: .92;
+  text-shadow: 0 1px 0 rgba(27, 79, 114, .3);
+}
+
+.modes__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── פריט תפריט — אותה שפה של .hint, בלי ההיפוך ────────── */
+.mode {
+  --mode-bg: var(--grass);
+  --mode-shadow: var(--grass-dark);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  background: var(--mode-bg);
+  color: #fff;
+  text-align: start;
+  box-shadow: var(--lift) var(--mode-shadow), var(--drop);
+  transition: transform .12s ease, box-shadow .12s ease;
+  touch-action: manipulation;
+}
+
+.mode:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 var(--mode-shadow), 0 4px 10px rgba(27, 58, 75, .2);
+}
+
+.mode:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.mode--calm {
+  --mode-bg: var(--grass);
+  --mode-shadow: var(--grass-dark);
+  animation: pop-in .5s var(--pop) .2s both;
+}
+
+.mode--race {
+  --mode-bg: var(--berry);
+  --mode-shadow: var(--berry-dark);
+  animation: pop-in .5s var(--pop) .28s both;
+}
+
+.mode__icon { font-size: 2.2rem; line-height: 1; }
+
+.mode__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mode__title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .16);
+}
+
+.mode__desc {
+  font-size: .92rem;
+  opacity: .92;
+  line-height: 1.35;
+}
+
+.mode__best {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .95);
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* חובה: display מפורש גובר על [hidden] של הדפדפן */
+.mode__best[hidden] { display: none; }
+.mode__best strong { font-variant-numeric: tabular-nums; }
+
+.modes__actions {
+  margin-block-start: auto;
+  padding-block-start: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: pop-in .5s var(--pop) .36s both;
+}

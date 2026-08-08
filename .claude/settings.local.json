@@ -11,7 +11,15 @@
       "Bash(npm ls *)",
       "Bash(python -c \"import cairosvg\")",
       "Bash(python -c \"from PIL import Image\")",
-      "Bash(npx --yes sharp-cli --version)"
+      "Bash(npx --yes sharp-cli --version)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(npx --yes playwright install chromium)",
+      "Bash(cd \"d:/Projects/Games/SeekFlags\" && ls ~/AppData/Local/ms-playwright/ 2>/dev/null | head)",
+      "Read(//c/Users/win10/AppData/Local/ms-playwright/**)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node test.js)",
+      "mcp__claude_ai_Vercel__list_projects"
     ]
   }
 }
