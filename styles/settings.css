@@ -1,0 +1,69 @@
+/* ============================================================
+   מסך הגדרות
+   ============================================================ */
+
+.settings { gap: 18px; justify-content: center; }
+
+.set-list { display: grid; gap: 11px; }
+
+.set {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+  text-align: start;
+  transition: transform .12s ease;
+  touch-action: manipulation;
+  animation: rise-in .35s ease-out both;
+}
+.set:nth-child(1) { animation-delay: .05s; }
+.set:nth-child(2) { animation-delay: .1s; }
+.set:nth-child(3) { animation-delay: .15s; }
+
+.set:active { transform: translateY(3px); }
+.set:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.set__icon { width: 24px; height: 24px; flex: none; color: var(--sea-dark); }
+
+.set__text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.set__title { font-size: 1.04rem; font-weight: 700; color: var(--ink); }
+.set__desc  { font-family: var(--font-serif); font-size: .84rem; color: var(--ink-soft); line-height: 1.4; }
+
+/* ── מתג ─────────────────────────────────────────────── */
+.switch {
+  flex: none;
+  width: 46px;
+  height: 27px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: rgba(31, 58, 95, .16);
+  transition: background .22s ease;
+}
+.switch i {
+  display: block;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(22, 50, 79, .3);
+  transition: transform .22s var(--pop);
+}
+
+/* RTL: הידית נעה שמאלה כשהמתג דלוק */
+.set[aria-pressed="true"] .switch { background: var(--go); }
+.set[aria-pressed="true"] .switch i { transform: translateX(-19px); }
+
+/* ── פעולה הרסנית ────────────────────────────────────── */
+.set--danger .set__icon { color: var(--stamp); }
+.set--danger .set__title { color: var(--stamp-dark); }
+
+/* שלב האישור — לחיצה שנייה מאשרת */
+.set--danger.is-confirming {
+  background: rgba(192, 57, 43, .09);
+  border-color: var(--stamp);
+}

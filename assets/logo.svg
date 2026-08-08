@@ -1,49 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Seek Flags">
+  <!-- כריכת דרכון: גלובוס בקווי זהב על נייבי -->
   <defs>
-    <linearGradient id="ocean" x1=".18" y1="0" x2=".82" y2="1">
-      <stop offset="0%"   stop-color="#6FD3F5"/>
-      <stop offset="48%"  stop-color="#2E90D2"/>
-      <stop offset="100%" stop-color="#155F9B"/>
-    </linearGradient>
-    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%"   stop-color="#7ED957"/>
-      <stop offset="100%" stop-color="#2F8F2B"/>
-    </linearGradient>
-    <radialGradient id="gloss" cx=".32" cy=".24" r=".46">
-      <stop offset="0%"   stop-color="#fff" stop-opacity=".3"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    <radialGradient id="cover" cx=".5" cy=".28" r=".75">
+      <stop offset="0%"   stop-color="#24486B"/>
+      <stop offset="55%"  stop-color="#16324F"/>
+      <stop offset="100%" stop-color="#0E2338"/>
     </radialGradient>
-    <clipPath id="ball"><circle cx="120" cy="128" r="92"/></clipPath>
+    <clipPath id="ball"><circle cx="120" cy="128" r="88"/></clipPath>
   </defs>
 
-  <circle cx="120" cy="128" r="92" fill="url(#ocean)"/>
+  <rect width="240" height="240" rx="46" fill="url(#cover)"/>
 
-  <g clip-path="url(#ball)">
-    <g fill="url(#land)" stroke="#2C7D2B" stroke-width="3" stroke-linejoin="round">
-      <path d="M22 66c18-8 38-5 48 5s9 20 1 26-8 15-17 17-16-6-22-11-18-10-20-20 5-15 10-17Z"/>
-      <path d="M56 126c11-5 22 3 24 13s-2 24-9 34-9 22-18 20-8-15-8-27-2-16-2-24 5-13 13-16Z"/>
-      <path d="M108 60c13-5 26 0 28 9s-6 16-13 17-20 2-24-5 1-19 9-21Z"/>
-      <path d="M112 100c15-7 32-2 36 9s-2 21-7 32-6 25-17 27-14-11-16-24-7-19-4-29 2-13 8-15Z"/>
-      <path d="M150 56c22-6 45-2 54 9s6 23-4 28-24 6-37 4-22-2-27-10-8-24 14-31Z"/>
-      <path d="M70 194c10-3 20 3 20 11s-9 13-18 10-10-19-2-21Z"/>
+  <g fill="none" stroke="#C9962C">
+    <circle cx="120" cy="128" r="88" stroke-width="5" opacity=".92"/>
+    <circle cx="120" cy="128" r="79" stroke-width="1.6" opacity=".45"/>
+
+    <g stroke-width="2" opacity=".5">
+      <line x1="34" y1="128" x2="206" y2="128"/>
+      <path d="M48 90h144M48 166h144"/>
+      <ellipse cx="120" cy="128" rx="31" ry="88"/>
+      <ellipse cx="120" cy="128" rx="61" ry="88"/>
     </g>
-
-    <g fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2.5">
-      <line x1="28" y1="128" x2="212" y2="128"/>
-      <path d="M40 90h160M40 166h160"/>
-      <ellipse cx="120" cy="128" rx="32" ry="92"/>
-      <ellipse cx="120" cy="128" rx="65" ry="92"/>
-    </g>
-
-    <circle cx="120" cy="128" r="92" fill="url(#gloss)"/>
-    <path d="M60 78c15-18 38-27 58-25-22 7-40 21-50 39-5 8-16 4-8-14Z" fill="#fff" opacity=".16"/>
   </g>
 
-  <circle cx="120" cy="128" r="92" fill="none" stroke="#123B5E" stroke-width="11"/>
-  <circle cx="120" cy="128" r="84" fill="none" stroke="#8FE3FF" stroke-width="3" opacity=".33"/>
+  <g clip-path="url(#ball)" fill="#C9962C" opacity=".82">
+    <path d="M34 74c17-7 36-4 45 5s8 19 1 24-8 14-16 16-15-6-21-10-17-10-19-19 5-13 10-16Z"/>
+    <path d="M62 124c10-5 21 3 23 12s-2 23-9 33-8 21-17 19-8-14-8-26-2-14-2-23 5-12 13-15Z"/>
+    <path d="M126 56c22-6 45-2 53 9s6 22-4 27-24 6-37 4-22-2-27-10-8-24 15-30Z"/>
+    <path d="M124 114c14-7 31-2 34 9s-2 20-7 30-6 25-16 26-13-11-15-22-6-18-3-28 2-12 7-15Z"/>
+    <path d="M166 164c12-4 24 0 26 9s-4 16-14 18-19-2-21-10 2-14 9-17Z"/>
+  </g>
 
   <!-- דגלון בפסגה -->
-  <rect x="117.5" y="14" width="5" height="40" rx="2.5" fill="#EDF3F8" stroke="#123B5E" stroke-width="3"/>
-  <circle cx="120" cy="14" r="5.5" fill="#EDF3F8" stroke="#123B5E" stroke-width="3"/>
-  <path d="M122 21h40l-11 12 11 12h-40Z" fill="#FFC93C" stroke="#123B5E" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#C9962C" stroke-width="6" stroke-linejoin="round">
+    <path d="M120 40V16"/>
+    <path d="M123 20h40l-11 12 11 12h-40Z" fill="#C9962C" opacity=".92"/>
+  </g>
 </svg>

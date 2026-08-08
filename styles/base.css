@@ -1,49 +1,56 @@
 /* ============================================================
    Seek Flags — מערכת העיצוב
-   פלטה קרטונית-צבעונית לילדים, mobile-first, RTL
+   "דרכון של מגלה ארצות": נייר אטלס, דיו נייבי, חותמות
+   mobile-first, RTL
    ============================================================ */
 
 :root {
-  /* ── צבעים ── */
-  --sky-1: #4EC5F1;
-  --sky-2: #7DE2FC;
-  --sky-deep: #2FA8DC;
+  /* ── נייר ואטלס ── */
+  --paper:      #F4EBD9;
+  --paper-2:    #EADDC4;
+  --paper-edge: #D9C7A6;
+  --card:       #FFFCF4;
 
-  --sun: #FFC93C;
-  --sun-dark: #C8901A;
+  /* ── דיו הדרכון ── */
+  --ink:        #1F3A5F;
+  --ink-soft:   #5B7391;
+  --ink-faint:  rgba(31, 58, 95, .16);
 
-  --grass: #4CD964;
-  --grass-dark: #2FA548;
+  /* ── כריכה ── */
+  --cover:      #16324F;
+  --cover-2:    #0E2338;
 
-  --orange: #FF8A3D;
-  --orange-dark: #C9601E;
+  /* ── צבעי פעולה (שמות סמנטיים, לא שמות צבע) ── */
+  --stamp:      #C0392B;   --stamp-dark: #96271C;   /* חותמת · מרוץ · שגיאה */
+  --go:         #2E7D5B;   --go-dark:    #1F5A41;   /* אישור · נכון */
+  --gold:       #C9962C;   --gold-dark:  #9A7018;   /* פעולה ראשית · רדיד זהב */
+  --sea:        #2F7F86;   --sea-dark:   #1F5A60;   /* ויזות · רמזים */
+  --plum:       #7B5E82;   --plum-dark:  #5B4261;   /* מסע ביבשת */
 
-  --berry: #FF5E62;
-  --berry-dark: #C93B3F;
-
-  --purple: #9B6DFF;
-  --purple-dark: #6F45CC;
-
-  --cream: #FFFDF6;
-  --card: #FFFFFF;
-  --ink: #1B3A4B;
-  --ink-soft: #5A7A8C;
-  --outline: #1B4F72;
+  /* ── פונטים ──
+     Fredoka/Varela Round הוחלפו: לראשונה יש לעברית משקלים אמיתיים,
+     כך שכל font-weight:600/700 בקוד מצויר ולא מזויף ע"י הדפדפן. */
+  --font-display: 'Suez One', Georgia, serif;
+  --font-serif:   'Frank Ruhl Libre', Georgia, serif;
+  --font-ui:      'Assistant', system-ui, sans-serif;
 
   /* ── מידות ── */
-  --r-sm: 14px;
-  --r-md: 20px;
-  --r-lg: 28px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
   --r-pill: 999px;
 
   --stage-max: 520px;
 
-  /* ── צל "קרטוני" תלת-ממדי ── */
-  --lift: 0 6px 0;
-  --drop: 0 10px 24px rgba(27, 58, 75, .18);
+  /* ── צל של נייר על נייר ── */
+  --drop-paper: 0 2px 0 var(--paper-edge), 0 10px 22px rgba(22, 50, 79, .16);
+  --drop-soft:  0 6px 16px rgba(22, 50, 79, .14);
 
   /* ── תזמוני אנימציה ── */
   --pop: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* מרקם גרעיני — feTurbulence כ-data URI, בלי קבצי תמונה */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
 /* ── Reset ─────────────────────────────────────────────── */
@@ -59,25 +66,69 @@
 html {
   min-height: 100%;
   overflow-x: hidden;
-  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, #BFF1FF 100%);
-  background-attachment: fixed;
+  background: var(--paper);
 }
 
 body {
+  position: relative;
   min-height: 100%;
-  font-family: 'Fredoka', 'Varela Round', 'Arial Hebrew', system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 17px;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
   direction: rtl;
+  background: linear-gradient(175deg, var(--paper) 0%, var(--paper-2) 100%);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: contain;
 }
 
+/* רשת קווי אורך/רוחב דהויה + גרעיניות — שתי שכבות קבועות מאחורי הכול */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg,  transparent 0 43px, rgba(31, 58, 95, .055) 43px 44px),
+    repeating-linear-gradient(90deg, transparent 0 43px, rgba(31, 58, 95, .055) 43px 44px);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--noise);
+  opacity: .14;
+  mix-blend-mode: multiply;
+}
+
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
 input { font: inherit; }
+
+/* ── אייקונים ────────────────────────────────────────────
+   ספרייט inline; שימוש: <svg class="ic"><use href="#i-star"/></svg>
+   currentColor — האייקון יורש את צבע ההורה. */
+.ic {
+  width: 1.05em;
+  height: 1.05em;
+  display: inline-block;
+  vertical-align: -.14em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ic--fill { fill: currentColor; stroke: none; }
+
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ── במה: מסגרת ממורכזת ──────────────────────────────── */
 .stage {
@@ -97,69 +148,82 @@ input { font: inherit; }
   display: none;
   flex: 1;
   flex-direction: column;
-  animation: screen-in .42s var(--pop) both;
+  animation: screen-in .38s ease-out both;
 }
 .screen.is-active { display: flex; }
 
 @keyframes screen-in {
-  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
 }
 
 /* ── כפתורים ─────────────────────────────────────────── */
 .btn {
-  --btn-bg: var(--sun);
-  --btn-shadow: var(--sun-dark);
+  --btn-bg: var(--gold);
+  --btn-shadow: var(--gold-dark);
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .5em;
-  padding: 15px 28px;
+  padding: 14px 28px;
   border-radius: var(--r-pill);
   background: var(--btn-bg);
-  color: #fff;
-  font-size: 1.15rem;
-  font-weight: 600;
+  color: #FFF9EC;
+  font-family: var(--font-ui);
+  font-size: 1.08rem;
+  font-weight: 700;
   letter-spacing: .01em;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .16);
-  box-shadow: var(--lift) var(--btn-shadow), var(--drop);
-  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    0 3px 0 var(--btn-shadow),
+    0 8px 16px rgba(22, 50, 79, .2);
+  transition: transform .12s ease, box-shadow .12s ease;
   user-select: none;
   touch-action: manipulation;
 }
 
 .btn:active {
-  transform: translateY(6px);
-  box-shadow: 0 0 0 var(--btn-shadow), 0 4px 10px rgba(27, 58, 75, .2);
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 0 0 var(--btn-shadow), 0 4px 9px rgba(22, 50, 79, .2);
 }
 
 .btn:focus-visible {
-  outline: 4px solid #fff;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-.btn--lg   { padding: 19px 44px; font-size: 1.4rem; }
-.btn--grass  { --btn-bg: var(--grass);  --btn-shadow: var(--grass-dark); }
-.btn--orange { --btn-bg: var(--orange); --btn-shadow: var(--orange-dark); }
-.btn--berry  { --btn-bg: var(--berry);  --btn-shadow: var(--berry-dark); }
-.btn--purple { --btn-bg: var(--purple); --btn-shadow: var(--purple-dark); }
-
-/* כפתור רפאים — לפעולות משניות (דלג) */
-.btn--ghost {
-  background: rgba(255, 255, 255, .78);
-  color: var(--ink-soft);
-  font-size: .98rem;
-  padding: 10px 20px;
-  box-shadow: 0 4px 0 rgba(27, 79, 114, .16);
+.btn[disabled] {
+  opacity: .5;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
 }
-.btn--ghost:active { transform: translateY(4px); box-shadow: none; }
 
-/* ── קלף ─────────────────────────────────────────────── */
+.btn--lg   { padding: 17px 40px; font-size: 1.24rem; }
+.btn--wide { width: 100%; }
+.btn--go    { --btn-bg: var(--go);    --btn-shadow: var(--go-dark); }
+.btn--stamp { --btn-bg: var(--stamp); --btn-shadow: var(--stamp-dark); }
+.btn--sea   { --btn-bg: var(--sea);   --btn-shadow: var(--sea-dark); }
+
+/* כפתור משני — קו מתאר על נייר */
+.btn--quiet {
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: .96rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 1.5px solid var(--ink-faint);
+  box-shadow: none;
+}
+.btn--quiet:active { transform: translateY(2px); box-shadow: none; background: rgba(31, 58, 95, .05); }
+
+/* ── קלף נייר ────────────────────────────────────────── */
 .card {
   background: var(--card);
-  border-radius: var(--r-lg);
-  box-shadow: var(--lift) rgba(27, 79, 114, .14), var(--drop);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  box-shadow: var(--drop-paper);
 }
 
 /* ── תגיות ניקוד ─────────────────────────────────────── */
@@ -167,16 +231,49 @@ input { font: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, .92);
-  font-weight: 600;
-  font-size: 1.02rem;
+  padding: 6px 13px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 253, 247, .72);
+  border: 1px solid var(--ink-faint);
+  font-weight: 700;
+  font-size: .95rem;
   color: var(--ink);
-  box-shadow: 0 4px 0 rgba(27, 79, 114, .13);
   white-space: nowrap;
 }
+.chip .ic { width: 17px; height: 17px; color: var(--ink-soft); }
+.chip--hot .ic { color: var(--stamp); }
 .chip__num { font-variant-numeric: tabular-nums; min-width: 1.2em; text-align: center; }
+
+/* ── קו מנוקד שממלא רווח בין תווית לערך (טופס מודפס) ── */
+.lead {
+  flex: 1;
+  height: 1px;
+  border-block-end: 1px dotted rgba(31, 58, 95, .35);
+  transform: translateY(-3px);
+}
+
+/* ── כותרת מסך ───────────────────────────────────────── */
+.pg-head { text-align: center; }
+.pg-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6.6vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.pg-head p {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-block-start: 3px;
+}
+
+/* ── תווית זעירה מפוזרת (סגנון מסמך רשמי) ────────────── */
+.eyebrow {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: var(--ink-soft);
+}
 
 /* ── שירותים ─────────────────────────────────────────── */
 .sr-only {
@@ -192,12 +289,12 @@ input { font: inherit; }
 /* ── תנועות משותפות ──────────────────────────────────── */
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-9px); }
+  50%      { transform: translateY(-7px); }
 }
 
 @keyframes pulse-glow {
   0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.045); }
+  50%      { transform: scale(1.035); }
 }
 
 @keyframes shake-x {
@@ -215,7 +312,13 @@ input { font: inherit; }
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* ── כבוד להעדפת תנועה מופחתת ────────────────────────── */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── כבוד להעדפת תנועה מופחתת ────────────────────────────
+   .no-motion על <html> מגיע ממתג ההגדרות ומתנהג זהה */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -223,30 +326,22 @@ input { font: inherit; }
     transition-duration: .01ms !important;
   }
 }
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
 
-/* ── דסקטופ: רקע דקורטיבי מסביב לבמה ─────────────────── */
+/* ── דסקטופ: הבמה כדף שמונח על השולחן ────────────────── */
 @media (min-width: 700px) {
-  body::before,
-  body::after {
-    content: '';
-    position: fixed;
-    inset-block-start: 12%;
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 62%);
-    pointer-events: none;
-    z-index: -1;
-  }
-  body::before { inset-inline-start: 6%;  animation: float-y 9s ease-in-out infinite; }
-  body::after  { inset-inline-end: 6%; inset-block-start: 46%; animation: float-y 11s ease-in-out infinite reverse; }
-
   .stage {
     min-height: auto;
     margin-block: 26px;
-    border-radius: 34px;
-    background: rgba(255, 255, 255, .2);
-    box-shadow: 0 20px 60px rgba(27, 58, 75, .22);
-    backdrop-filter: blur(2px);
+    border-radius: 16px;
+    background: rgba(255, 252, 244, .5);
+    border: 1px solid var(--paper-edge);
+    box-shadow: 0 20px 60px rgba(22, 50, 79, .18);
   }
 }

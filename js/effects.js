@@ -5,8 +5,14 @@
 (function () {
   'use strict';
 
-  const COLORS = ['#FFC93C', '#4CD964', '#FF8A3D', '#FF5E62', '#9B6DFF', '#4EC5F1', '#FFFFFF'];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // פלטת הדרכון: זהב, חותמת, ים, אישור, שזיף, דיו, נייר
+  const COLORS = ['#C9962C', '#C0392B', '#2F7F86', '#2E7D5B', '#7B5E82', '#1F3A5F', '#FFFCF4'];
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  /** גם העדפת המערכת וגם המתג בהגדרות (class על <html>) מכבים תנועה */
+  function motionOff() {
+    return motionQuery.matches || document.documentElement.classList.contains('no-motion');
+  }
 
   /* ── קונפטי ──────────────────────────────────────────── */
   let canvas, ctx, particles = [], rafId = null;
@@ -68,7 +74,7 @@
   }
 
   function confetti(el, count) {
-    if (reduceMotion || !el) return;
+    if (motionOff() || !el) return;
 
     if (canvas !== el) {
       canvas = el;

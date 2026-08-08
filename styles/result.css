@@ -1,80 +1,139 @@
 /* ============================================================
-   מסך סיכום המרוץ
+   מסך סיכום — ספח כרטיס העלייה למטוס
    ============================================================ */
 
 .result {
   gap: 16px;
-  text-align: center;
+  align-items: center;
   justify-content: center;
+  text-align: center;
   padding-block-end: 8px;
 }
 
-.result__cheer {
-  font-size: clamp(1.7rem, 8vw, 2.2rem);
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 3px 0 var(--berry-dark), 0 8px 18px rgba(27, 58, 75, .3);
-  animation: pop-in .55s var(--pop) both;
+/* margin auto משני הצדדים: יחד עם ה-auto של .result__actions
+   הקבוצה מתמרכזת בחלל שמעל הכפתורים במקום להידחף לראש המסך */
+.stub {
+  margin-block-start: auto;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  box-shadow: var(--drop-paper);
+  overflow: hidden;
+  animation: rise-in .42s ease-out both;
 }
 
-.result__score {
+.stub__top {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 24px 20px;
-  background: linear-gradient(160deg, #FFF9E6, #FFFFFF 65%);
-  animation: pop-in .5s var(--pop) .1s both;
-}
-
-.result__count {
-  font-size: clamp(3.6rem, 22vw, 5rem);
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--stamp);
+  color: #FFF1EE;
+  font-size: .66rem;
   font-weight: 700;
-  line-height: 1;
-  color: var(--grass-dark);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: .2em;
 }
+.stub__top span { direction: ltr; }
 
-.result__count-label {
-  font-size: 1.05rem;
-  color: var(--ink-soft);
-}
+/* מסע ביבשת מסתיים בסגול, לא באדום של המרוץ */
+.result--journey .stub__top { background: var(--plum); color: #F6EEF8; }
 
-.result__points {
-  margin-block-start: 12px;
-  padding: 6px 16px;
-  border-radius: var(--r-pill);
-  background: #FFF0E4;
-  color: var(--orange-dark);
-  font-size: 1rem;
-  font-weight: 600;
-}
+.stub__big { padding: 22px 16px 6px; }
 
-.result__best {
-  margin-block-start: 6px;
-  font-size: .95rem;
-  color: var(--ink-soft);
-}
-.result__best strong {
+.stub__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 20vw, 4.6rem);
+  line-height: .95;
   color: var(--ink);
+  direction: ltr;
   font-variant-numeric: tabular-nums;
 }
 
-.result__note {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #fff;
-  text-shadow: 0 2px 0 var(--sun-dark);
-  animation: pulse-glow 1.5s ease-in-out infinite;
+.stub__cap {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  color: var(--ink-soft);
+  margin-block-start: 4px;
 }
+
+/* קו קריעה מנוקב לרוחב הספח */
+.stub__tear {
+  position: relative;
+  height: 20px;
+  margin-block: 12px 4px;
+}
+.stub__tear::before {
+  content: '';
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-start: 50%;
+  border-block-start: 2px dashed var(--paper-edge);
+}
+.stub__tear::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: -10px;
+  height: 20px;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle at 10px 50%, var(--paper-2) 9px, transparent 9.5px) left / 50% 100% no-repeat,
+    radial-gradient(circle at calc(100% - 10px) 50%, var(--paper-2) 9px, transparent 9.5px) right / 50% 100% no-repeat;
+}
+
+.stub__rows { padding: 4px 18px 18px; display: grid; gap: 7px; }
+
+.stub__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: .9rem;
+}
+.stub__row[hidden] { display: none; }
+.stub__row .k {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.stub__row .k .ic { width: 15px; height: 15px; }
+.stub__row .v {
+  flex: none;
+  font-family: var(--font-display);
+  color: var(--ink);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── שיא חדש ─────────────────────────────────────────── */
+.result__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: var(--r-pill);
+  background: rgba(201, 150, 44, .14);
+  border: 1px dashed var(--gold-dark);
+  color: var(--gold-dark);
+  font-weight: 700;
+  font-size: .92rem;
+  animation: pulse-glow 1.8s ease-in-out infinite;
+}
+/* חובה: display מפורש גובר על [hidden] של הדפדפן */
+.result__note[hidden] { display: none; }
+.result__note .ic { width: 17px; height: 17px; }
 
 .result__actions {
   margin-block-start: auto;
   padding-block-start: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  animation: pop-in .5s var(--pop) .28s both;
+  width: 100%;
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+  animation: rise-in .4s ease-out .2s both;
 }
-.result__actions .btn--lg { width: 100%; }

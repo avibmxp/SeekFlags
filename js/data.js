@@ -81,5 +81,12 @@ const COUNTRIES = [
   { iso: 'fj', name: 'פיג׳י', capital: 'סובה', continent: 'אוקיאניה', population: '930 אלף', fact: 'פיג׳י מורכבת מ-333 איים טרופיים.', level: 3 },
 ];
 
+/** כתובת הדגל. יושבת כאן כי קודי ה-iso למעלה נכתבו בדיוק בפורמט
+    ש-flagcdn מצפה לו — כך שכל מה שקשור לפורמט הזה נמצא בקובץ אחד. */
+const FLAG_URL = (iso, w) => `https://flagcdn.com/w${w || 320}/${iso}.png`;
+
 // זמין גם ל-<script> רגיל וגם למודולים
-if (typeof window !== 'undefined') window.COUNTRIES = COUNTRIES;
+if (typeof window !== 'undefined') {
+  window.COUNTRIES = COUNTRIES;
+  window.FLAG_URL = FLAG_URL;
+}

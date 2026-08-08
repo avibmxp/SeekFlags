@@ -1,9 +1,10 @@
 /* ============================================================
-   מסך הצלחה ולמידה — קונפטי, כרטיס מידע
+   מסך ההצלחה — החותמת נוחתת על הדף
    ============================================================ */
 
 .success {
-  gap: 16px;
+  gap: 12px;
+  align-items: center;
   text-align: center;
   padding-block-end: 8px;
 }
@@ -17,26 +18,26 @@
   z-index: 50;
 }
 
-/* ── כותרת ───────────────────────────────────────────── */
-.success__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+.success__kicker { animation: rise-in .35s ease-out both; }
+
+/* ── אזור החותמת ─────────────────────────────────────── */
+.stamp-zone {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  /* מקום לחותמת שגולשת מתחת לפינת הדגל */
+  padding-block: 6px 46px;
 }
 
-.success__cheer {
-  font-size: clamp(1.7rem, 8vw, 2.2rem);
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 3px 0 var(--grass-dark), 0 8px 18px rgba(27, 58, 75, .3);
-  animation: pop-in .55s var(--pop) both;
-}
-
-.success__flag {
-  width: min(100%, 300px);
-  padding: 12px;
-  animation: pop-in .5s var(--pop) .1s both;
+.stamp-zone__flag {
+  width: min(62%, 190px);
+  padding: 8px 8px 7px;
+  background: var(--card);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+  transform: rotate(-2.2deg);
+  animation: pop-in .42s var(--pop) both;
 }
 
 .success__flag-img {
@@ -44,120 +45,149 @@
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: var(--r-sm);
-  border: 3px solid rgba(27, 79, 114, .14);
-  background: #EEF6FA;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px rgba(31, 58, 95, .18);
 }
+
+/* החותמת: גולשת על פינת הדגל אבל רובה על הנייר —
+   דיו אדום על דגל כהה בלתי קריא */
+.stamp {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 14px;
+  width: 128px;
+  height: 128px;
+  color: var(--stamp);
+  opacity: .92;
+  mix-blend-mode: multiply;
+  transform-origin: 50% 50%;
+}
+
+/* הרגע המרכזי — החותמת נוחתת פעם אחת */
+.stamp.is-new { animation: stamp-slam .42s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes stamp-slam {
+  0%   { transform: scale(2.6) rotate(-24deg); opacity: 0; }
+  62%  { transform: scale(1) rotate(-9deg);    opacity: .92; }
+  76%  { transform: scale(1.06) rotate(-9deg); }
+  100% { transform: scale(1) rotate(-9deg);    opacity: .92; }
+}
+/* מדינה שכבר יש לה חותמת — הופעה מרוסנת, בלי הטקס */
+.stamp:not(.is-new) {
+  transform: rotate(-9deg);
+  opacity: .5;
+  animation: rise-in .3s ease-out both;
+}
+
+/* ── שם המדינה ───────────────────────────────────────── */
+.success__id { animation: rise-in .4s ease-out .12s both; }
 
 .success__name {
-  font-size: clamp(1.9rem, 9vw, 2.5rem);
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 3px 0 var(--sky-deep), 0 8px 18px rgba(27, 58, 75, .3);
-  animation: pop-in .5s var(--pop) .2s both;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 8.5vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ink);
 }
 
-/* ── ניקוד הרונדה ────────────────────────────────────── */
-.success__points {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 16px 20px;
-  background: linear-gradient(160deg, #FFF9E6, #FFFFFF 65%);
-  animation: pop-in .5s var(--pop) .28s both;
+.success__cheer {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-block-start: 2px;
 }
 
-.success__points-gain {
+/* ── הניקוד ──────────────────────────────────────────── */
+.success__gain {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 20px;
+  border-radius: var(--r-pill);
+  background: rgba(46, 125, 91, .12);
+  border: 1px solid rgba(46, 125, 91, .3);
+  color: var(--go-dark);
+  animation: pop-in .4s var(--pop) .2s both;
+}
+.success__gain strong {
   /* LTR מבודד — אחרת ה-+ נדחף לצד השני של המספר בהקשר עברי */
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--sun-dark);
+  font-family: var(--font-display);
+  font-size: 1.36rem;
   font-variant-numeric: tabular-nums;
 }
+.success__gain span { font-size: .88rem; font-weight: 700; }
+.success__streak { opacity: .85; }
+.success__streak:empty { display: none; }
 
-.success__points-label {
-  font-size: .96rem;
-  color: var(--ink-soft);
-}
-
-.success__points-streak {
-  margin-block-start: 8px;
-  padding: 5px 15px;
-  border-radius: var(--r-pill);
-  background: #FFF0E4;
-  color: var(--orange-dark);
-  font-size: .96rem;
-  font-weight: 600;
-}
-
-/* ── כרטיס המידע ─────────────────────────────────────── */
+/* ── טופס העובדות ────────────────────────────────────── */
 .factsheet {
-  padding: 18px 20px 20px;
+  width: 100%;
+  padding: 15px 17px 16px;
+  background: rgba(255, 253, 247, .72);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  box-shadow: var(--drop-paper);
   text-align: start;
-  animation: pop-in .5s var(--pop) .36s both;
+  animation: rise-in .4s ease-out .28s both;
 }
 
 .factsheet__title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-block-end: 12px;
-  text-align: center;
+  padding-block-end: 9px;
+  margin-block-end: 9px;
+  border-block-end: 1px solid var(--ink-faint);
 }
 
-.factsheet__list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
+.factsheet__list { display: flex; flex-direction: column; }
 
 .factsheet__row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 2px;
-  border-block-end: 2px dashed rgba(27, 79, 114, .12);
+  gap: 8px;
+  padding-block: 5px;
 }
-.factsheet__row:last-child { border-block-end: none; }
-
 .factsheet__row dt {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.factsheet__row dd {
-  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: .86rem;
   font-weight: 600;
+  color: var(--ink-soft);
+}
+.factsheet__row dt .ic { width: 15px; height: 15px; }
+.factsheet__row dd {
+  flex: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: .98rem;
   color: var(--ink);
-  text-align: end;
 }
 
 .factsheet__fun {
-  margin-block-start: 14px;
-  padding: 14px 16px;
-  border-radius: var(--r-md);
-  background: #EDF9FF;
-  border-inline-start: 5px solid var(--sky-deep);
-  font-size: 1.02rem;
+  display: flex;
+  gap: 9px;
+  margin-block-start: 12px;
+  padding-block-start: 11px;
+  border-block-start: 1px solid var(--ink-faint);
+  font-family: var(--font-serif);
+  font-size: .87rem;
   line-height: 1.55;
-  color: var(--ink);
+  color: var(--ink-soft);
 }
-.factsheet__fun::before { content: '💡 '; }
+.factsheet__fun .ic {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-dark);
+  flex: none;
+  margin-block-start: 3px;
+}
 
 /* ── פעולות ──────────────────────────────────────────── */
 .success__actions {
   margin-block-start: auto;
-  padding-block-start: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  padding-block-start: 12px;
+  width: 100%;
+  display: grid;
+  gap: 9px;
+  justify-items: center;
 }
-.success__actions .btn--lg { width: 100%; }

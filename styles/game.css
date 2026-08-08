@@ -1,20 +1,19 @@
 /* ============================================================
-   מסך המשחק — דגל, מלבני אותיות, קלפי רמזים
+   מסך המשחק — דף בתוך הדרכון
    ============================================================ */
 
 .game {
-  gap: 16px;
+  gap: 15px;
   padding-block-end: 8px;
 }
 
 /* ── סרגל עליון ──────────────────────────────────────── */
 .game__bar {
   display: flex;
-  gap: 8px;
+  gap: 7px;
   justify-content: center;
   flex-wrap: wrap;
 }
-.chip--round { background: rgba(255, 255, 255, .72); }
 
 /* חובה: .chip הוא inline-flex, ולכן גובר על [hidden] של הדפדפן */
 .chip[hidden] { display: none; }
@@ -23,43 +22,46 @@
 
 /* עשר השניות האחרונות — אדום ופועם */
 .chip--timer.is-urgent {
-  background: var(--berry);
-  color: #fff;
-  box-shadow: 0 4px 0 var(--berry-dark);
+  background: var(--stamp);
+  border-color: var(--stamp-dark);
+  color: #FFF1EE;
   animation: tick-pulse 1s ease-in-out infinite;
 }
+.chip--timer.is-urgent .ic { color: #FFF1EE; }
 
 @keyframes tick-pulse {
   0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.13); }
+  50%      { transform: scale(1.11); }
 }
 
 /* התראה ויזואלית כשהניקוד משתנה */
 .chip.is-bump { animation: chip-bump .45s var(--pop); }
 @keyframes chip-bump {
   0%   { transform: scale(1); }
-  45%  { transform: scale(1.22) rotate(-3deg); }
+  45%  { transform: scale(1.2) rotate(-3deg); }
   100% { transform: scale(1); }
 }
 
-/* ── הדגל ────────────────────────────────────────────── */
+/* ── הדגל: תמונה במסגרת עם פינות-מחזיק ──────────────── */
 .game__question { text-align: center; }
 
 .game__prompt {
-  font-size: 1.12rem;
+  font-family: var(--font-serif);
   font-weight: 500;
-  color: #fff;
+  font-size: 1rem;
+  color: var(--ink-soft);
   margin-block-end: 10px;
-  text-shadow: 0 2px 0 rgba(27, 79, 114, .34);
 }
 
 .flag-card {
   position: relative;
-  width: min(100%, 320px);
+  width: min(100%, 260px);
   margin-inline: auto;
-  padding: 12px;
-  border-radius: var(--r-lg);
-  overflow: hidden;
+  padding: 11px 11px 8px;
+  background: var(--card);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--drop-paper);
 }
 
 .flag-card__img {
@@ -67,26 +69,28 @@
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: var(--r-sm);
-  border: 3px solid rgba(27, 79, 114, .14);
-  background: #EEF6FA;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(31, 58, 95, .2), inset 0 0 30px rgba(31, 58, 95, .12);
+  background: var(--paper-2);
   opacity: 0;
   transition: opacity .3s ease;
 }
 .flag-card__img.is-ready {
   opacity: 1;
-  animation: flag-in .5s var(--pop) both;
+  animation: flag-in .45s var(--pop) both;
 }
 @keyframes flag-in {
-  from { transform: scale(.82) rotate(-3deg); }
+  from { transform: scale(.88) rotate(-2deg); }
   to   { transform: none; }
 }
 
 .flag-card__loader {
   position: absolute;
-  inset: 12px;
-  border-radius: var(--r-sm);
-  background: linear-gradient(100deg, #E8F3F8 30%, #F7FCFE 50%, #E8F3F8 70%);
+  inset-block-start: 11px;
+  inset-inline: 11px;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  background: linear-gradient(100deg, var(--paper-2) 30%, var(--paper) 50%, var(--paper-2) 70%);
   background-size: 300% 100%;
   animation: shimmer 1.2s linear infinite;
 }
@@ -96,70 +100,117 @@
   to   { background-position: -100% 0; }
 }
 
-/* ── מלבני האותיות ───────────────────────────────────── */
+/* ארבע פינות-מחזיק, כמו תמונה מודבקת באלבום */
+.flag-card__corner {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  background: rgba(31, 58, 95, .15);
+  border: 1px solid rgba(31, 58, 95, .22);
+  pointer-events: none;
+}
+.flag-card__corner--tr { inset-block-start: 11px; inset-inline-start: 11px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.flag-card__corner--tl { inset-block-start: 11px; inset-inline-end: 11px;   clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.flag-card__corner--br { inset-block-end: 30px;   inset-inline-start: 11px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.flag-card__corner--bl { inset-block-end: 30px;   inset-inline-end: 11px;   clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+
+/* פס MRZ — הקוד שנקרא במכונה בתחתית דף דרכון */
+.flag-card__mrz {
+  direction: ltr;
+  margin-block-start: 8px;
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: .58rem;
+  letter-spacing: .12em;
+  color: rgba(31, 58, 95, .34);
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: start;
+}
+
+/* ── שדות האותיות ────────────────────────────────────── */
 .answer { text-align: center; }
 
 .answer__tiles {
-  --tile-w: 42px;          /* ברירת מחדל — JS דורס לפי המילה הארוכה בשם */
+  /* --tile-w נקבע ב-JS לפי המילה הארוכה בשם; --tile-gap משותף ל-CSS ול-JS */
+  --tile-w: 40px;
+  --tile-gap: 6px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 10px 16px;          /* הפער הגדול בין קבוצות = רווח בין מילים */
+  align-items: flex-end;
+  gap: 9px 15px;             /* הפער הגדול בין קבוצות = רווח בין מילים */
   outline: none;
   cursor: text;
 }
 
 .word {
   display: flex;
-  flex-wrap: wrap;          /* רשת ביטחון — לא אמור לקרות, המידות מחושבות ב-JS */
+  flex-wrap: wrap;           /* רשת ביטחון — המידות מחושבות ב-JS */
   justify-content: center;
-  gap: 7px;
+  gap: var(--tile-gap);
 }
 
-/* --tile-w נקבע ב-JS לפי המילה הארוכה בשם, כדי ששורה לא תגלוש לעולם */
 .tile {
-  --tile-border: rgba(27, 79, 114, .22);
   display: grid;
   place-items: center;
   width: var(--tile-w);
-  height: calc(var(--tile-w) * 1.24);
-  border-radius: var(--r-sm);
-  background: var(--card);
-  border: 3px solid var(--tile-border);
-  box-shadow: 0 4px 0 rgba(27, 79, 114, .14);
-  font-size: calc(var(--tile-w) * .62);
-  font-weight: 600;
+  height: calc(var(--tile-w) * 1.2);
+  background: rgba(255, 253, 247, .55);
+  border: 1px dashed rgba(31, 58, 95, .22);
+  border-block-end: 3px solid rgba(31, 58, 95, .4);
+  border-radius: 3px 3px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--tile-w) * .58);
+  line-height: 1;
   color: var(--ink);
-  transition: border-color .18s ease, transform .18s var(--pop), background .18s ease;
+  transition: border-color .18s ease, background .18s ease;
   user-select: none;
 }
 
-.tile.is-filled { --tile-border: var(--sky-deep); }
+.tile.is-filled {
+  background: var(--card);
+  border-style: solid;
+  border-color: rgba(31, 58, 95, .2);
+  border-block-end-color: var(--ink);
+}
 
 .tile.is-cursor {
-  --tile-border: var(--orange);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 0 rgba(201, 96, 30, .28);
+  background: rgba(201, 150, 44, .1);
+  border-block-end-color: var(--gold-dark);
+  border-block-end-width: 4px;
 }
+/* סמן מהבהב בתוך השדה הפעיל */
+.tile.is-cursor::after {
+  content: '';
+  width: 2px;
+  height: 52%;
+  background: var(--gold-dark);
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
-.tile.is-pop { animation: pop-in .28s var(--pop); }
+.tile.is-pop { animation: pop-in .26s var(--pop); }
 
 .answer.is-wrong .answer__tiles { animation: shake-x .5s ease; }
-.answer.is-wrong .tile { --tile-border: var(--berry); background: #FFF1F1; }
+.answer.is-wrong .tile {
+  border-style: solid;
+  border-color: var(--stamp);
+  border-block-end-color: var(--stamp-dark);
+  background: rgba(192, 57, 43, .08);
+  color: var(--stamp-dark);
+}
 
 .answer.is-right .tile {
-  --tile-border: var(--grass);
-  background: #EFFFF3;
-  animation: pop-in .34s var(--pop) both;
+  border-style: solid;
+  border-color: var(--go);
+  border-block-end-color: var(--go-dark);
+  background: rgba(46, 125, 91, .09);
+  color: var(--go-dark);
+  /* --i נקבע ב-buildTiles: גל הצלחה באורך כלשהו, לא רק עד 6 אותיות */
+  animation: pop-in .32s var(--pop) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
 }
-/* גל הצלחה — כל מלבן קופץ מעט אחרי הקודם */
-.answer.is-right .tile:nth-child(1) { animation-delay: 0s; }
-.answer.is-right .tile:nth-child(2) { animation-delay: .05s; }
-.answer.is-right .tile:nth-child(3) { animation-delay: .1s; }
-.answer.is-right .tile:nth-child(4) { animation-delay: .15s; }
-.answer.is-right .tile:nth-child(5) { animation-delay: .2s; }
-.answer.is-right .tile:nth-child(6) { animation-delay: .25s; }
 
 /* הקלט האמיתי — נסתר אך ממוקד, כדי שהמקלדת הנייטיבית תיפתח */
 .answer__input {
@@ -173,35 +224,27 @@
 }
 
 .answer__hint {
-  margin-block-start: 10px;
-  font-size: .95rem;
-  color: #fff;
-  opacity: .9;
-  text-shadow: 0 1px 0 rgba(27, 79, 114, .3);
+  margin-block-start: 9px;
+  font-family: var(--font-serif);
+  font-size: .88rem;
+  color: var(--ink-soft);
   transition: opacity .3s ease;
 }
 .answer__hint.is-hidden { opacity: 0; }
 
-/* ── קלפי רמזים ──────────────────────────────────────── */
-.hints { display: flex; flex-direction: column; gap: 10px; }
+/* ── רמזים כמדבקות ויזה ──────────────────────────────── */
+.hints { display: flex; flex-direction: column; gap: 8px; }
 
-.hints__label {
-  text-align: center;
-  font-size: .98rem;
-  font-weight: 500;
-  color: #fff;
-  text-shadow: 0 1px 0 rgba(27, 79, 114, .3);
-}
-.hints__cost { opacity: .8; font-size: .88em; }
+.hints__label { text-align: center; }
 
 .hint {
   perspective: 900px;
   display: block;
   width: 100%;
-  height: 64px;
+  height: 56px;
   touch-action: manipulation;
 }
-.hint:focus-visible { outline: 4px solid #fff; outline-offset: 3px; border-radius: var(--r-md); }
+.hint:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: var(--r-sm); }
 
 .hint__inner {
   position: relative;
@@ -218,47 +261,58 @@
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 18px;
-  border-radius: var(--r-md);
+  gap: 11px;
+  padding: 0 15px;
+  border-radius: var(--r-sm);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  /* קצה מדבקה משונן בצד ההתחלה */
+  -webkit-mask-image: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
+  mask-image: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
 }
 
 .hint__face--front {
-  background: var(--orange);
-  color: #fff;
-  box-shadow: var(--lift) var(--orange-dark), var(--drop);
+  background: var(--sea);
+  color: #EAF7F7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 0 var(--sea-dark), 0 6px 12px rgba(22, 50, 79, .16);
 }
 
 .hint__face--back {
   background: var(--card);
   color: var(--ink);
   transform: rotateX(180deg);
-  box-shadow: var(--lift) rgba(27, 79, 114, .14), var(--drop);
+  box-shadow: var(--drop-paper);
 }
 
-.hint__icon { font-size: 1.6rem; line-height: 1; }
+.hint__icon { width: 21px; height: 21px; }
+.hint__face--back .hint__icon { color: var(--sea-dark); }
 
 .hint__title {
   flex: 1;
   text-align: start;
-  font-size: 1.05rem;
-  font-weight: 600;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .14);
+  font-size: .98rem;
+  font-weight: 700;
 }
 
-.hint__lock { font-size: 1.2rem; opacity: .85; }
+.hint__lock { width: 16px; height: 16px; opacity: .7; }
+
+.hint__label {
+  font-family: var(--font-serif);
+  font-size: .86rem;
+  color: var(--ink-soft);
+  flex: none;
+}
 
 .hint__value {
   flex: 1;
-  text-align: start;
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: var(--orange-dark);
+  text-align: end;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--sea-dark);
 }
 
-.hint:not(.is-open) .hint__face--front:active { transform: translateY(5px); }
+.hint:not(.is-open) .hint__face--front:active { transform: translateY(2px); }
 .hint.is-open { cursor: default; }
 
 /* ── פעולות ──────────────────────────────────────────── */
@@ -268,9 +322,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
-.game__actions .btn--grass { width: 100%; }
 
 /* ── הודעת משוב ──────────────────────────────────────────
    פתק צף ולא חלק מהזרימה: בתחתית העמוד הוא נחתך, וכל הופעה
@@ -284,15 +337,15 @@
   max-width: min(90vw, 460px);
   margin-inline: auto;
   padding: 11px 22px;
-  border-radius: var(--r-pill);
-  background: rgba(27, 58, 75, .92);
-  color: #fff;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--paper);
   text-align: center;
-  font-size: 1rem;
-  font-weight: 600;
-  box-shadow: 0 8px 22px rgba(27, 58, 75, .35);
+  font-size: .98rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(22, 50, 79, .35);
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   transition: opacity .25s ease, transform .25s var(--pop);
   pointer-events: none;
 }

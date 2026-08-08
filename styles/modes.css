@@ -1,120 +1,236 @@
 /* ============================================================
-   מסך בחירת מצב משחק
+   בחירת מצב משחק + בחירת יבשת — כרטיסי עלייה למטוס
    ============================================================ */
 
-.modes {
-  gap: 18px;
+.modes,
+.continents {
+  gap: 16px;
   justify-content: center;
-  text-align: center;
 }
 
-.modes__head { animation: pop-in .5s var(--pop) .1s both; }
+.modes__head { animation: rise-in .4s ease-out .05s both; }
 
-.modes__title {
-  font-size: clamp(1.6rem, 7.5vw, 2.1rem);
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 3px 0 var(--sky-deep), 0 8px 18px rgba(27, 58, 75, .3);
-}
-
-.modes__sub {
-  margin-block-start: 6px;
-  font-size: 1.02rem;
-  color: #fff;
-  opacity: .92;
-  text-shadow: 0 1px 0 rgba(27, 79, 114, .3);
-}
-
-.modes__list {
+.modes__list,
+.cont-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
-/* ── פריט תפריט — אותה שפה של .hint, בלי ההיפוך ────────── */
-.mode {
-  --mode-bg: var(--grass);
-  --mode-shadow: var(--grass-dark);
+/* ── כרטיס עלייה למטוס ───────────────────────────────── */
+.pass {
+  --p: var(--sea);
+  --pd: var(--sea-dark);
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: stretch;
   width: 100%;
-  padding: 16px 18px;
-  border-radius: var(--r-lg);
-  background: var(--mode-bg);
-  color: #fff;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+  overflow: hidden;
   text-align: start;
-  box-shadow: var(--lift) var(--mode-shadow), var(--drop);
   transition: transform .12s ease, box-shadow .12s ease;
   touch-action: manipulation;
+  animation: rise-in .4s ease-out both;
 }
+.pass:nth-child(1) { animation-delay: .1s; }
+.pass:nth-child(2) { animation-delay: .16s; }
+.pass:nth-child(3) { animation-delay: .22s; }
 
-.mode:active {
-  transform: translateY(6px);
-  box-shadow: 0 0 0 var(--mode-shadow), 0 4px 10px rgba(27, 58, 75, .2);
+.pass:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 5px 12px rgba(22, 50, 79, .16);
 }
+.pass:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.mode:focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 3px;
+.pass--calm    { --p: var(--sea);   --pd: var(--sea-dark); }
+.pass--race    { --p: var(--stamp); --pd: var(--stamp-dark); }
+.pass--journey { --p: var(--plum);  --pd: var(--plum-dark); }
+
+/* פס הצבע בקצה */
+.pass__spine {
+  width: 34px;
+  flex: none;
+  background: var(--p);
+  color: #fff;
+  display: grid;
+  place-items: center;
 }
+.pass__spine .ic { width: 20px; height: 20px; }
 
-.mode--calm {
-  --mode-bg: var(--grass);
-  --mode-shadow: var(--grass-dark);
-  animation: pop-in .5s var(--pop) .2s both;
-}
+.pass__main { flex: 1; padding: 13px 15px; min-width: 0; }
 
-.mode--race {
-  --mode-bg: var(--berry);
-  --mode-shadow: var(--berry-dark);
-  animation: pop-in .5s var(--pop) .28s both;
-}
-
-.mode__icon { font-size: 2.2rem; line-height: 1; }
-
-.mode__text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.mode__title {
-  font-size: 1.22rem;
+.pass__eyebrow {
+  display: block;
+  direction: ltr;
+  text-align: start;
+  font-size: .64rem;
   font-weight: 700;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .16);
+  letter-spacing: .2em;
+  color: var(--ink-soft);
 }
 
-.mode__desc {
-  font-size: .92rem;
-  opacity: .92;
-  line-height: 1.35;
-}
-
-.mode__best {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, .95);
+.pass__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
   color: var(--ink);
-  font-size: .95rem;
-  font-weight: 600;
-  white-space: nowrap;
+  margin-block: 2px 3px;
+}
+
+.pass__desc {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: .87rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* ספח נתלש */
+.pass__stub {
+  flex: none;
+  width: 74px;
+  padding: 12px 8px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  text-align: center;
+  border-inline-start: 2px dashed var(--paper-edge);
+  background: rgba(234, 221, 196, .4);
 }
 /* חובה: display מפורש גובר על [hidden] של הדפדפן */
-.mode__best[hidden] { display: none; }
-.mode__best strong { font-variant-numeric: tabular-nums; }
-
-.modes__actions {
-  margin-block-start: auto;
-  padding-block-start: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  animation: pop-in .5s var(--pop) .36s both;
+.pass__stub[hidden] { display: none; }
+.pass__stub .ic { width: 17px; height: 17px; color: var(--gold-dark); }
+.pass__stub strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
+.pass__stub small { font-size: .6rem; font-weight: 700; color: var(--ink-soft); }
+
+/* חורי הניקוב על קו הקריעה */
+.pass::before,
+.pass::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 66px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  z-index: 2;
+}
+.pass::before { inset-block-start: -7px; }
+.pass::after  { inset-block-end: -7px; }
+/* בלי ספח אין קו קריעה — ולכן גם אין חורים */
+.pass:has(.pass__stub[hidden])::before,
+.pass:has(.pass__stub[hidden])::after { display: none; }
+
+/* ── בחירת יבשת ──────────────────────────────────────── */
+.cont {
+  --p: var(--plum);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+  text-align: start;
+  transition: transform .12s ease;
+  touch-action: manipulation;
+}
+.cont:active { transform: translateY(3px); }
+.cont:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.cont.is-complete { border-color: var(--go); background: rgba(46, 125, 91, .07); }
+
+.cont__badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--p);
+  color: #fff;
+}
+.cont__badge .ic { width: 20px; height: 20px; }
+.cont.is-complete .cont__badge { background: var(--go); }
+
+.cont__text { flex: 1; min-width: 0; }
+.cont__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.cont__meter {
+  height: 5px;
+  margin-block-start: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(31, 58, 95, .12);
+  overflow: hidden;
+}
+.cont__meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transition: width .4s ease;
+}
+.cont.is-complete .cont__meter i { background: var(--go); }
+
+.cont__n {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: .96rem;
+  color: var(--ink-soft);
+  direction: ltr;
+}
+
+/* ── תחתית: בורר קושי + חזרה ─────────────────────────── */
+.modes__foot {
+  margin-block-start: auto;
+  padding-block-start: 12px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  animation: rise-in .4s ease-out .3s both;
+}
+
+.seg-wrap { width: 100%; }
+.seg-label { text-align: center; margin-block-end: 7px; }
+
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: var(--r-pill);
+  background: rgba(255, 253, 247, .6);
+}
+.seg button {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: var(--r-pill);
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: background .18s ease, color .18s ease;
+  touch-action: manipulation;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.seg button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
