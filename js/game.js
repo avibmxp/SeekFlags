@@ -750,6 +750,8 @@
     FX.sound('key');
   });
 
+  $('btn-game-back').addEventListener('click', showModes);
+
   $('btn-check').addEventListener('click', checkAnswer);
   $('btn-skip').addEventListener('click', skip);
   $('btn-next').addEventListener('click', () => { FX.stopConfetti(); nextRound(); });
