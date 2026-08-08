@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check js/data.js)",
+      "Bash(node --check js/effects.js)",
+      "Bash(node --check js/game.js)",
+      "Bash(node -e ' *)",
+      "PowerShell(node \"C:\\\\Users\\\\win10\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\d--Projects-Games-SeekFlags\\\\c328abcb-e56b-45a1-9d14-115888036d44\\\\scratchpad\\\\validate.cjs\")",
+      "PowerShell($c = Get-Command chromium-cli -ErrorAction SilentlyContinue; if \\($c\\) { \"chromium-cli: $\\($c.Source\\)\" } else { \"chromium-cli: NOT FOUND\" }; $n = Get-Command npx -ErrorAction SilentlyContinue; if \\($n\\) { \"npx: $\\($n.Source\\)\" } else { \"npx: NOT FOUND\" })",
+      "mcp__claude_ai_Vercel__list_teams"
+    ]
+  }
+}

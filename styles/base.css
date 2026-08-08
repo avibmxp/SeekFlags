@@ -1,0 +1,252 @@
+/* ============================================================
+   Seek Flags — מערכת העיצוב
+   פלטה קרטונית-צבעונית לילדים, mobile-first, RTL
+   ============================================================ */
+
+:root {
+  /* ── צבעים ── */
+  --sky-1: #4EC5F1;
+  --sky-2: #7DE2FC;
+  --sky-deep: #2FA8DC;
+
+  --sun: #FFC93C;
+  --sun-dark: #C8901A;
+
+  --grass: #4CD964;
+  --grass-dark: #2FA548;
+
+  --orange: #FF8A3D;
+  --orange-dark: #C9601E;
+
+  --berry: #FF5E62;
+  --berry-dark: #C93B3F;
+
+  --purple: #9B6DFF;
+  --purple-dark: #6F45CC;
+
+  --cream: #FFFDF6;
+  --card: #FFFFFF;
+  --ink: #1B3A4B;
+  --ink-soft: #5A7A8C;
+  --outline: #1B4F72;
+
+  /* ── מידות ── */
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  --stage-max: 520px;
+
+  /* ── צל "קרטוני" תלת-ממדי ── */
+  --lift: 0 6px 0;
+  --drop: 0 10px 24px rgba(27, 58, 75, .18);
+
+  /* ── תזמוני אנימציה ── */
+  --pop: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+/* min-height ולא height: עם height:100% הדף מפסיק לגדול עם התוכן
+   וכפתורים שמתחת לקיפול הופכים בלתי נגישים. overflow-x רק על html,
+   כדי ש-body לא יהפוך למיכל גלילה נפרד. */
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, #BFF1FF 100%);
+  background-attachment: fixed;
+}
+
+body {
+  min-height: 100%;
+  font-family: 'Fredoka', 'Varela Round', 'Arial Hebrew', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+input { font: inherit; }
+
+/* ── במה: מסגרת ממורכזת ──────────────────────────────── */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--stage-max);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 16px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* ── ניהול מסכים ─────────────────────────────────────── */
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  animation: screen-in .42s var(--pop) both;
+}
+.screen.is-active { display: flex; }
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── כפתורים ─────────────────────────────────────────── */
+.btn {
+  --btn-bg: var(--sun);
+  --btn-shadow: var(--sun-dark);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: 15px 28px;
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .16);
+  box-shadow: var(--lift) var(--btn-shadow), var(--drop);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 var(--btn-shadow), 0 4px 10px rgba(27, 58, 75, .2);
+}
+
+.btn:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.btn--lg   { padding: 19px 44px; font-size: 1.4rem; }
+.btn--grass  { --btn-bg: var(--grass);  --btn-shadow: var(--grass-dark); }
+.btn--orange { --btn-bg: var(--orange); --btn-shadow: var(--orange-dark); }
+.btn--berry  { --btn-bg: var(--berry);  --btn-shadow: var(--berry-dark); }
+.btn--purple { --btn-bg: var(--purple); --btn-shadow: var(--purple-dark); }
+
+/* כפתור רפאים — לפעולות משניות (דלג) */
+.btn--ghost {
+  background: rgba(255, 255, 255, .78);
+  color: var(--ink-soft);
+  font-size: .98rem;
+  padding: 10px 20px;
+  box-shadow: 0 4px 0 rgba(27, 79, 114, .16);
+}
+.btn--ghost:active { transform: translateY(4px); box-shadow: none; }
+
+/* ── קלף ─────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--lift) rgba(27, 79, 114, .14), var(--drop);
+}
+
+/* ── תגיות ניקוד ─────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .92);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgba(27, 79, 114, .13);
+  white-space: nowrap;
+}
+.chip__num { font-variant-numeric: tabular-nums; min-width: 1.2em; text-align: center; }
+
+/* ── שירותים ─────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── תנועות משותפות ──────────────────────────────────── */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  15%      { transform: translateX(-9px); }
+  30%      { transform: translateX(8px); }
+  45%      { transform: translateX(-6px); }
+  60%      { transform: translateX(5px); }
+  80%      { transform: translateX(-3px); }
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(.5); opacity: 0; }
+  70%  { transform: scale(1.14); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── כבוד להעדפת תנועה מופחתת ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ── דסקטופ: רקע דקורטיבי מסביב לבמה ─────────────────── */
+@media (min-width: 700px) {
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    inset-block-start: 12%;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 62%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  body::before { inset-inline-start: 6%;  animation: float-y 9s ease-in-out infinite; }
+  body::after  { inset-inline-end: 6%; inset-block-start: 46%; animation: float-y 11s ease-in-out infinite reverse; }
+
+  .stage {
+    min-height: auto;
+    margin-block: 26px;
+    border-radius: 34px;
+    background: rgba(255, 255, 255, .2);
+    box-shadow: 0 20px 60px rgba(27, 58, 75, .22);
+    backdrop-filter: blur(2px);
+  }
+}

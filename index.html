@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4EC5F1">
+  <meta name="description" content="Seek Flags — משחק דגלים לילדים: נחשו את המדינה לפי הדגל!">
+  <title>Seek Flags 🌍 מצא את הדגל</title>
+
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/splash.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/success.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ═══════════ מסך 1 — פתיחה ═══════════ -->
+  <section class="screen splash is-active" id="screen-splash">
+    <div class="splash__sky" aria-hidden="true">
+      <span class="cloud cloud--1"></span>
+      <span class="cloud cloud--2"></span>
+      <span class="cloud cloud--3"></span>
+    </div>
+
+    <header class="splash__brand">
+      <!-- אמבלמה אחת: הגלובוס הוא הרקע והכיתוב יושב עליו -->
+      <h1 class="emblem">
+        <span class="sr-only">Seek Flags</span>
+
+        <svg class="emblem__globe" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-ocean" x1=".18" y1="0" x2=".82" y2="1">
+              <stop offset="0%"   stop-color="#6FD3F5"/>
+              <stop offset="48%"  stop-color="#2E90D2"/>
+              <stop offset="100%" stop-color="#155F9B"/>
+            </linearGradient>
+            <linearGradient id="g-land" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#7ED957"/>
+              <stop offset="100%" stop-color="#2F8F2B"/>
+            </linearGradient>
+            <radialGradient id="g-gloss" cx=".32" cy=".24" r=".46">
+              <stop offset="0%"   stop-color="#fff" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="g-ball"><circle cx="120" cy="120" r="98"/></clipPath>
+          </defs>
+
+          <circle cx="120" cy="120" r="98" fill="url(#g-ocean)"/>
+
+          <g clip-path="url(#g-ball)">
+            <!-- רצועת יבשות מסתובבת: שני עותקים זהים ללולאה חלקה -->
+            <g class="emblem__band" fill="url(#g-land)" stroke="#2C7D2B" stroke-width="3" stroke-linejoin="round">
+              <g>
+                <path d="M8 46c19-8 40-5 51 5s10 21 1 27-8 16-18 18-17-6-23-12-19-10-21-21 5-15 10-17Z"/>
+                <path d="M44 108c12-5 23 3 25 14s-2 25-9 36-10 23-19 21-9-16-9-29-2-16-2-25 5-14 14-17Z"/>
+                <path d="M96 42c14-5 27 0 29 10s-6 16-14 18-21 2-25-6 1-20 10-22Z"/>
+                <path d="M100 84c16-7 34-2 38 10s-2 22-7 33-6 27-18 29-15-12-17-25-7-20-4-31 2-14 8-16Z"/>
+                <path d="M132 34c25-7 51-2 61 10s7 25-4 31-27 6-42 4-25-2-31-11-9-27 16-34Z"/>
+                <path d="M176 152c14-4 27 0 29 10s-4 18-16 20-22-2-24-11 3-16 11-19Z"/>
+                <path d="M62 186c11-3 21 3 21 12s-9 14-19 11-11-20-2-23Z"/>
+              </g>
+              <g transform="translate(240 0)">
+                <path d="M8 46c19-8 40-5 51 5s10 21 1 27-8 16-18 18-17-6-23-12-19-10-21-21 5-15 10-17Z"/>
+                <path d="M44 108c12-5 23 3 25 14s-2 25-9 36-10 23-19 21-9-16-9-29-2-16-2-25 5-14 14-17Z"/>
+                <path d="M96 42c14-5 27 0 29 10s-6 16-14 18-21 2-25-6 1-20 10-22Z"/>
+                <path d="M100 84c16-7 34-2 38 10s-2 22-7 33-6 27-18 29-15-12-17-25-7-20-4-31 2-14 8-16Z"/>
+                <path d="M132 34c25-7 51-2 61 10s7 25-4 31-27 6-42 4-25-2-31-11-9-27 16-34Z"/>
+                <path d="M176 152c14-4 27 0 29 10s-4 18-16 20-22-2-24-11 3-16 11-19Z"/>
+                <path d="M62 186c11-3 21 3 21 12s-9 14-19 11-11-20-2-23Z"/>
+              </g>
+            </g>
+
+            <!-- קווי אורך ורוחב — עדינים, רק כדי שייקרא ככדור -->
+            <g fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2.5">
+              <line x1="22" y1="120" x2="218" y2="120"/>
+              <path d="M34 78h172M34 162h172"/>
+              <ellipse cx="120" cy="120" rx="34" ry="98"/>
+              <ellipse cx="120" cy="120" rx="69" ry="98"/>
+            </g>
+
+            <circle cx="120" cy="120" r="98" fill="url(#g-gloss)"/>
+            <path d="M56 66c16-19 40-29 62-27-24 7-43 22-53 41-5 9-17 5-9-14Z" fill="#fff" opacity=".16"/>
+          </g>
+
+          <!-- טבעת חיצונית עבה + שפה בהירה מבפנים -->
+          <circle cx="120" cy="120" r="98" fill="none" stroke="#123B5E" stroke-width="11"/>
+          <circle cx="120" cy="120" r="90" fill="none" stroke="#8FE3FF" stroke-width="3" opacity=".33"/>
+
+          <!-- דגלון בפסגה -->
+          <g class="emblem__pennant">
+            <rect x="117.5" y="2" width="5" height="40" rx="2.5" fill="#EDF3F8" stroke="#123B5E" stroke-width="3"/>
+            <circle cx="120" cy="2" r="5.5" fill="#EDF3F8" stroke="#123B5E" stroke-width="3"/>
+            <path d="M122 9h40l-11 12 11 12h-40Z" fill="#FFC93C" stroke="#123B5E" stroke-width="3.5" stroke-linejoin="round"/>
+          </g>
+        </svg>
+
+        <span class="emblem__word emblem__word--seek" aria-hidden="true">seek</span>
+        <span class="emblem__word emblem__word--flags" aria-hidden="true">flags</span>
+      </h1>
+
+      <p class="splash__tagline">🌍 מצא את הדגל</p>
+    </header>
+
+    <div class="splash__actions">
+      <button class="btn btn--lg splash__start" id="btn-start" type="button">
+        <span>התחל משחק!</span><span aria-hidden="true">▶</span>
+      </button>
+      <p class="splash__best" id="splash-best" hidden>🏆 השיא שלך: <strong id="splash-best-num">0</strong></p>
+    </div>
+  </section>
+
+  <!-- ═══════════ מסך 2 — משחק ═══════════ -->
+  <section class="screen game" id="screen-game">
+
+    <header class="game__bar">
+      <span class="chip" title="ניקוד">⭐ <span class="chip__num" id="hud-score">0</span></span>
+      <span class="chip" title="רצף הצלחות">🔥 <span class="chip__num" id="hud-streak">0</span></span>
+      <span class="chip chip--round" title="מדינה נוכחית">🎯 <span class="chip__num" id="hud-round">1</span></span>
+    </header>
+
+    <div class="game__question">
+      <p class="game__prompt">איזו מדינה מסתתרת כאן?</p>
+
+      <div class="flag-card card" id="flag-card">
+        <img class="flag-card__img" id="flag-img" alt="דגל המדינה שצריך לנחש" width="320" height="213">
+        <div class="flag-card__loader" id="flag-loader" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- מלבני האותיות -->
+    <div class="answer" id="answer">
+      <div class="answer__tiles" id="tiles" role="textbox" aria-label="הקלד את שם המדינה" tabindex="0"></div>
+      <input class="answer__input" id="hidden-input" type="text" inputmode="text" lang="he"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+      <p class="answer__hint" id="answer-hint">👆 גע במלבנים והתחל להקליד</p>
+    </div>
+
+    <!-- רמזים -->
+    <div class="hints" id="hints">
+      <p class="hints__label">צריך עזרה? פתח רמז <span class="hints__cost">(מוריד 25 נקודות)</span></p>
+
+      <button class="hint" type="button" data-hint="continent">
+        <span class="hint__inner">
+          <span class="hint__face hint__face--front">
+            <span class="hint__icon">🌍</span>
+            <span class="hint__title">באיזו יבשת?</span>
+            <span class="hint__lock">🔒</span>
+          </span>
+          <span class="hint__face hint__face--back">
+            <span class="hint__icon">🌍</span>
+            <span class="hint__value"></span>
+          </span>
+        </span>
+      </button>
+
+      <button class="hint" type="button" data-hint="capital">
+        <span class="hint__inner">
+          <span class="hint__face hint__face--front">
+            <span class="hint__icon">🏛️</span>
+            <span class="hint__title">מהי עיר הבירה?</span>
+            <span class="hint__lock">🔒</span>
+          </span>
+          <span class="hint__face hint__face--back">
+            <span class="hint__icon">🏛️</span>
+            <span class="hint__value"></span>
+          </span>
+        </span>
+      </button>
+
+      <button class="hint" type="button" data-hint="population">
+        <span class="hint__inner">
+          <span class="hint__face hint__face--front">
+            <span class="hint__icon">👥</span>
+            <span class="hint__title">כמה אנשים גרים שם?</span>
+            <span class="hint__lock">🔒</span>
+          </span>
+          <span class="hint__face hint__face--back">
+            <span class="hint__icon">👥</span>
+            <span class="hint__value"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="game__actions">
+      <button class="btn btn--grass" id="btn-check" type="button">
+        <span>בדוק תשובה</span><span aria-hidden="true">✓</span>
+      </button>
+      <button class="btn btn--ghost" id="btn-skip" type="button">דלג ⏭</button>
+    </div>
+
+    <p class="game__toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ═══════════ מסך 3 — הצלחה ולמידה ═══════════ -->
+  <section class="screen success" id="screen-success">
+    <div class="success__head">
+      <p class="success__cheer" id="success-cheer">כל הכבוד! 🎉</p>
+      <div class="success__flag card">
+        <img class="success__flag-img" id="success-flag" alt="" width="320" height="213">
+      </div>
+      <h2 class="success__name" id="success-name">—</h2>
+    </div>
+
+    <div class="success__points card">
+      <span class="success__points-gain">+<span id="success-gain">0</span></span>
+      <span class="success__points-label">נקודות ברונדה הזו</span>
+      <span class="success__points-streak" id="success-streak">🔥 רצף: 0</span>
+    </div>
+
+    <div class="factsheet card">
+      <h3 class="factsheet__title">מה למדנו? 📚</h3>
+      <dl class="factsheet__list">
+        <div class="factsheet__row"><dt>🌍 יבשת</dt><dd id="fact-continent">—</dd></div>
+        <div class="factsheet__row"><dt>🏛️ בירה</dt><dd id="fact-capital">—</dd></div>
+        <div class="factsheet__row"><dt>👥 אוכלוסייה</dt><dd id="fact-population">—</dd></div>
+      </dl>
+      <p class="factsheet__fun" id="fact-fun">—</p>
+    </div>
+
+    <div class="success__actions">
+      <button class="btn btn--lg btn--grass" id="btn-next" type="button">
+        <span>למדינה הבאה</span><span aria-hidden="true">▶</span>
+      </button>
+      <button class="btn btn--ghost" id="btn-home" type="button">🏠 חזרה לפתיחה</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- מחוץ ל-.stage בכוונה: אנימציית המסכים יוצרת containing block
+     שהיה מכווץ את הקנבס לגודל המסך במקום לגודל החלון -->
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/data.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

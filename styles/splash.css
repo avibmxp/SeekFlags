@@ -1,0 +1,178 @@
+/* ============================================================
+   מסך פתיחה — כדור ארץ מסתובב, עננים, כפתור התחלה
+   ============================================================ */
+
+.splash {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding-block: 10px 20px;
+}
+
+/* ── שמיים ועננים ────────────────────────────────────── */
+.splash__sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: var(--r-pill);
+  opacity: .72;
+  filter: blur(.3px);
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud--1 {
+  width: 96px; height: 28px;
+  top: 9%; inset-inline-start: -30%;
+  animation: drift 26s linear infinite;
+}
+.cloud--1::before { width: 44px; height: 44px; top: -20px; left: 16px; }
+.cloud--1::after  { width: 32px; height: 32px; top: -13px; left: 50px; }
+
+.cloud--2 {
+  width: 128px; height: 34px;
+  top: 30%; inset-inline-start: -40%;
+  opacity: .55;
+  animation: drift 36s linear infinite 5s;
+}
+.cloud--2::before { width: 56px; height: 56px; top: -26px; left: 22px; }
+.cloud--2::after  { width: 40px; height: 40px; top: -17px; left: 68px; }
+
+.cloud--3 {
+  width: 76px; height: 22px;
+  top: 70%; inset-inline-start: -25%;
+  opacity: .45;
+  animation: drift 30s linear infinite 12s;
+}
+.cloud--3::before { width: 36px; height: 36px; top: -16px; left: 12px; }
+.cloud--3::after  { width: 26px; height: 26px; top: -10px; left: 40px; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(160vw); }
+}
+
+/* ── האמבלמה: גלובוס + כיתוב כיחידה אחת ──────────────── */
+.splash__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emblem {
+  --ink-deep: #123B5E;      /* קו המתאר והעומק התלת-ממדי */
+  position: relative;
+  width: min(78vw, 320px);
+  aspect-ratio: 1;
+  font-size: clamp(50px, 16.5vw, 70px);   /* בסיס לגודל האותיות */
+  font-weight: 400;
+  animation: float-y 4.8s ease-in-out infinite;
+}
+
+.emblem__globe {
+  width: 100%;
+  height: 100%;
+  overflow: visible;        /* הדגלון חורג מעל המסגרת */
+  filter: drop-shadow(0 16px 20px rgba(18, 59, 94, .32));
+}
+
+/* הרצועה מכילה שני עותקים — הזזה ברוחב עותק אחד = לולאה חלקה */
+.emblem__band { animation: spin-band 20s linear infinite; }
+@keyframes spin-band {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-240px); }
+}
+
+.emblem__pennant {
+  transform-origin: 120px 40px;
+  animation: flag-wave 3s ease-in-out infinite;
+}
+@keyframes flag-wave {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+/* ── הכיתוב התלת-ממדי ────────────────────────────────── */
+.emblem__word {
+  position: absolute;
+  inset-inline-start: 50%;
+  direction: ltr;
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: .88;
+  letter-spacing: -.015em;
+
+  /* paint-order שולח את הקו האחורה, כך שהמילוי נשאר בעובי מלא */
+  -webkit-text-stroke: .13em var(--ink-deep);
+  paint-order: stroke fill;
+}
+
+/* העומק נבנה משכבות צל דחוסות — כמו אותיות מודפסות בתלת-ממד */
+.emblem__word--seek {
+  top: 27%;
+  transform: translateX(-50%);
+  font-size: 1em;
+  color: #fff;
+  text-shadow:
+    0 .022em 0 var(--ink-deep), 0 .044em 0 var(--ink-deep),
+    0 .066em 0 var(--ink-deep), 0 .088em 0 var(--ink-deep),
+    0 .11em  0 var(--ink-deep), 0 .132em 0 var(--ink-deep),
+    0 .2em .22em rgba(10, 38, 62, .5);
+}
+
+.emblem__word--flags {
+  top: 50%;
+  transform: translateX(-50%);
+  font-size: 1.16em;
+  color: #FFC93C;
+  text-shadow:
+    0 .022em 0 #B26A0E, 0 .044em 0 #B26A0E,
+    0 .066em 0 var(--ink-deep), 0 .088em 0 var(--ink-deep),
+    0 .11em  0 var(--ink-deep), 0 .132em 0 var(--ink-deep),
+    0 .2em .22em rgba(10, 38, 62, .5);
+}
+
+.splash__tagline {
+  margin-block-start: 16px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(27, 79, 114, .38);
+}
+
+/* ── פעולות ──────────────────────────────────────────── */
+.splash__actions {
+  margin-block-start: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.splash__start { animation: pulse-glow 1.9s ease-in-out infinite; }
+.splash__start:active { animation: none; }
+
+.splash__best {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(27, 79, 114, .34);
+}
+.splash__best strong { font-size: 1.15rem; }
+
+@media (min-width: 700px) {
+  .splash { padding-block: 34px 40px; }
+}
