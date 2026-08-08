@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seek Flags — מוקאפ עיצובי: קולאז' נייר גזור</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700;800&family=Gveret+Levin+AlefAlefAlef&family=Varela+Round&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   מוקאפ בלבד — אין כאן JavaScript ואין לוגיקת משחק.
+   כיוון 2 מתוך 3: קולאז' נייר גזור.
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── שכבות הנייר ── */
+  --sand:    #EFE0C4;
+  --sand-2:  #E3D0AE;
+  --cream:   #FBF4E4;
+
+  /* ── דיו ── */
+  --night:      #25384A;
+  --night-soft: #5D7385;
+
+  /* ── צבעי הנייר הצבעוני ── */
+  --terra:   #D9663F;   --terra-d:   #AE4A28;
+  --sage:    #6E9B7A;   --sage-d:    #4E7457;
+  --mustard: #E7AC3E;   --mustard-d: #BC8420;
+  --sky:     #A9CFDE;   --sky-2:     #CDE6EE;
+  --plum:    #7B5E82;   --plum-d:    #5B4261;
+
+  /* ── פונטים ── */
+  --font-display: 'Secular One', sans-serif;
+  --font-ui:      'Heebo', system-ui, sans-serif;
+  --font-hand:    'Gveret Levin AlefAlefAlef', cursive;
+
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-pill: 999px;
+
+  /* צל רך ומעט מוסט — נייר שמונח על נייר */
+  --lift-1: drop-shadow(0 3px 3px rgba(37, 56, 74, .16));
+  --lift-2: drop-shadow(0 6px 7px rgba(37, 56, 74, .2));
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+/* ── סביבת הסקירה ── */
+body {
+  font-family: var(--font-ui);
+  background: #232A33;
+  color: #E7EAEE;
+  direction: rtl;
+  line-height: 1.55;
+  padding: 40px 24px 100px;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1360px; margin-inline: auto; }
+
+.doc-head { text-align: center; margin-block-end: 48px; }
+.doc-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  color: var(--terra);
+  line-height: 1.25;
+}
+.doc-head p { color: #9AA6B4; margin-block-start: 10px; }
+.doc-head .warn {
+  display: inline-block;
+  margin-block-start: 18px;
+  padding: 9px 20px;
+  border-radius: var(--r-pill);
+  background: rgba(217, 102, 63, .14);
+  border: 1px solid rgba(217, 102, 63, .42);
+  color: #E9977A;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.sec { margin-block-end: 64px; }
+.sec > h2 { font-family: var(--font-display); font-size: 1.5rem; color: #fff; margin-block-end: 6px; }
+.sec > h2 .num {
+  display: inline-grid; place-items: center;
+  width: 32px; height: 32px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: var(--terra); color: #FFF3EA;
+  font-size: 1rem; vertical-align: 3px;
+}
+.sec > .lede { color: #9AA6B4; margin-block-end: 24px; max-width: 74ch; }
+.sec > .lede code {
+  font-family: ui-monospace, monospace; font-size: .88em;
+  background: #2E3742; padding: 1px 6px; border-radius: 4px;
+  direction: ltr; display: inline-block;
+}
+.panel { background: #2A323C; border: 1px solid #39434F; border-radius: 16px; padding: 26px; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.sw { border-radius: 10px; overflow: hidden; background: #333C48; }
+.sw__chip { height: 74px; border-block-end: 1px solid rgba(0,0,0,.25); }
+.sw__meta { padding: 9px 12px; }
+.sw__name { font-size: .84rem; font-weight: 700; }
+.sw__hex { font-family: ui-monospace, monospace; font-size: .74rem; color: #93A0AE; direction: ltr; text-align: start; }
+
+.type-row {
+  display: grid; grid-template-columns: 148px 1fr; gap: 18px;
+  align-items: baseline; padding-block: 18px;
+  border-block-end: 1px dashed #414B58;
+}
+.type-row:last-child { border-block-end: none; }
+.type-row__label { font-size: .82rem; color: #93A0AE; line-height: 1.4; }
+.type-row__label b { display: block; color: #E7EAEE; font-size: .95rem; }
+.t-display { font-family: var(--font-display); font-size: 2.2rem; color: var(--mustard); line-height: 1.3; }
+.t-ui-8 { font-family: var(--font-ui); font-weight: 800; font-size: 1.4rem; }
+.t-ui-4 { font-family: var(--font-ui); font-weight: 400; font-size: 1.05rem; color: #C7D0DA; }
+.t-hand { font-family: var(--font-hand); font-size: 1.5rem; color: #C7D0DA; }
+.t-old  { font-family: 'Varela Round', sans-serif; font-weight: 700; font-size: 1.4rem; color: #8C97A4; }
+
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+.icon-cell {
+  display: grid; justify-items: center; gap: 8px;
+  padding: 16px 8px; border-radius: 10px; background: #333C48; text-align: center;
+}
+.icon-cell .ic { width: 30px; height: 30px; color: var(--mustard); }
+.icon-cell span { font-size: .72rem; color: #93A0AE; }
+.icon-cell .was { display: block; font-size: .95rem; }
+
+/* אייקונים — בקולאז' הם עבים ומעוגלים, לא קו דק */
+.ic {
+  width: 1em; height: 1em; display: inline-block; vertical-align: -.14em;
+  fill: none; stroke: currentColor;
+  stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  flex: none;
+}
+.ic--fill { fill: currentColor; stroke: none; }
+
+/* ══════════════════════════════════════════════════════
+   מסגרות הטלפון
+   ══════════════════════════════════════════════════════ */
+.phones { display: flex; flex-wrap: wrap; gap: 34px; justify-content: center; }
+.phone { width: 340px; }
+.phone__cap { display: flex; align-items: baseline; gap: 10px; margin-block-end: 12px; padding-inline-start: 4px; }
+.phone__cap b { font-size: 1.02rem; color: #fff; }
+.phone__cap span { font-size: .82rem; color: #8B96A3; }
+.phone__body {
+  position: relative; height: 700px;
+  border-radius: 30px; border: 9px solid #11161C;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0,0,0,.45);
+  background: var(--sand);
+}
+
+/* ── משטח הבסיס: נייר חול + גרעיניות ── */
+.sheet { position: absolute; inset: 0; background: var(--sand); }
+.sheet::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: var(--grain);
+  opacity: .2; mix-blend-mode: multiply;
+}
+
+.scr {
+  position: relative; z-index: 2; height: 100%;
+  display: flex; flex-direction: column;
+  padding: 20px 18px 22px;
+  color: var(--night);
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════════════
+   התשתית של הקולאז': שכבת נייר עם קצה קרוע
+
+   הטריק — הפילטר מוחל על שכבת רקע נפרדת ולא על האלמנט
+   עצמו, אחרת feDisplacementMap היה מעוות גם את הטקסט.
+   ══════════════════════════════════════════════════════ */
+.pc { position: relative; }
+.pc__bg {
+  position: absolute; inset: 0;
+  background: var(--cream);
+  filter: url(#torn) var(--lift-1);
+}
+.pc__bg--2 { filter: url(#torn2) var(--lift-1); }
+.pc__bg--3 { filter: url(#torn3) var(--lift-2); }
+.pc__in { position: relative; z-index: 1; }
+
+/* גרעיניות על כל פיסת נייר */
+.pc::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: var(--grain);
+  opacity: .13; mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ── סרט הדבקה ── */
+.tape {
+  position: absolute;
+  width: 52px; height: 17px;
+  background: rgba(231, 172, 62, .5);
+  box-shadow: inset 0 0 0 1px rgba(188, 132, 32, .18);
+  filter: url(#torn2);
+  z-index: 3;
+}
+.tape--a { inset-block-start: -7px; inset-inline-end: 14px; transform: rotate(-7deg); }
+.tape--b { inset-block-start: -7px; inset-inline-start: 14px; transform: rotate(6deg); }
+.tape--sky { background: rgba(169, 207, 222, .62); box-shadow: inset 0 0 0 1px rgba(93, 115, 133, .16); }
+
+/* ══════════════════════════════════════════════════════
+   רכיבים משותפים
+   ══════════════════════════════════════════════════════ */
+.btn {
+  --b: var(--terra); --bd: var(--terra-d);
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .5em;
+  padding: 13px 26px;
+  color: #FFF6EC;
+  font-family: var(--font-ui);
+  font-size: 1.06rem; font-weight: 800;
+}
+.btn__bg {
+  position: absolute; inset: 0;
+  background: var(--b);
+  border-radius: var(--r-pill);
+  filter: url(#torn2) drop-shadow(0 4px 0 var(--bd)) drop-shadow(0 8px 10px rgba(37,56,74,.22));
+}
+/* :not() חובה — בלעדיו הכלל הזה דורס את position:absolute של שכבת הרקע
+   (specificity גבוה יותר), והכפתור נשאר בלי צבע בכלל */
+.btn > span:not(.btn__bg) { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .5em; }
+.btn--sage    { --b: var(--sage);    --bd: var(--sage-d); }
+.btn--mustard { --b: var(--mustard); --bd: var(--mustard-d); color: #4A3308; }
+.btn--wide { width: 100%; }
+.btn .ic { width: 20px; height: 20px; }
+
+.btn--quiet {
+  color: var(--night-soft); font-weight: 700; font-size: .95rem; padding: 9px 18px;
+}
+.btn--quiet .btn__bg {
+  background: rgba(251, 244, 228, .8);
+  filter: url(#torn2) drop-shadow(0 2px 0 rgba(37,56,74,.1));
+}
+
+/* תגיות ניקוד — פתקים קטנים גזורים */
+.chip {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px;
+  font-size: .95rem; font-weight: 800; color: var(--night);
+  white-space: nowrap;
+}
+.chip__bg { position: absolute; inset: 0; background: var(--cream); filter: url(#torn2) var(--lift-1); }
+.chip > *:not(.chip__bg) { position: relative; z-index: 1; }
+.chip .ic { width: 17px; height: 17px; color: var(--night-soft); }
+.chip--hot .ic { color: var(--terra); }
+.chip b { font-variant-numeric: tabular-nums; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 1 — נוף קולאז'
+   ══════════════════════════════════════════════════════ */
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.scene__sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky-2) 0%, #E8DCC2 62%, var(--sand-2) 100%); }
+.scene__sun {
+  position: absolute; inset-block-start: 58px; inset-inline-end: 40px;
+  width: 76px; height: 76px; border-radius: 50%;
+  background: var(--mustard);
+  filter: url(#torn) drop-shadow(0 4px 5px rgba(37,56,74,.14));
+}
+.scene__cloud {
+  position: absolute; height: 20px; border-radius: var(--r-pill);
+  background: rgba(251, 244, 228, .9);
+  filter: url(#torn2);
+}
+.scene__cloud--1 { inset-block-start: 96px; inset-inline-start: 30px;  width: 74px; }
+.scene__cloud--2 { inset-block-start: 140px; inset-inline-start: 74px; width: 50px; opacity: .8; }
+.scene__layer { position: absolute; inset-inline: -10px; }
+.scene__layer svg { width: 100%; display: block; }
+.scene__layer--far  { inset-block-end: 176px; filter: url(#torn)  drop-shadow(0 4px 5px rgba(37,56,74,.13)); }
+.scene__layer--mid  { inset-block-end: 104px; filter: url(#torn2) drop-shadow(0 5px 6px rgba(37,56,74,.15)); }
+.scene__layer--near { inset-block-end: 0;     filter: url(#torn3) drop-shadow(0 -3px 8px rgba(37,56,74,.16)); }
+
+.scr--splash { align-items: center; justify-content: center; text-align: center; gap: 0; padding: 30px 22px 34px; }
+
+/* באנר הכותרת — פיסת נייר קרועה עם סרט בשני הקצוות */
+.banner { position: relative; padding: 18px 30px 20px; margin-block-end: 14px; }
+.banner__t {
+  font-family: var(--font-display);
+  font-size: 2.15rem; line-height: 1.1; color: var(--terra);
+}
+.banner__l {
+  direction: ltr; unicode-bidi: isolate;
+  font-family: var(--font-display); font-size: .84rem;
+  letter-spacing: .46em; margin-inline-start: .46em;
+  color: var(--night-soft); margin-block-start: 6px;
+}
+.splash__sub {
+  position: relative; z-index: 2;
+  font-family: var(--font-hand);
+  font-size: 1.32rem; line-height: 1.4;
+  color: var(--night-soft);
+  max-width: 20ch;
+  margin-block-end: 26px;
+}
+.splash__acts { position: relative; z-index: 2; display: grid; gap: 11px; width: 100%; max-width: 244px; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 2 — בחירת מצב
+   ══════════════════════════════════════════════════════ */
+.scr--modes { gap: 15px; }
+.pg-head { text-align: center; }
+.pg-head h2 { font-family: var(--font-display); font-size: 1.62rem; line-height: 1.2; }
+.pg-head p { font-family: var(--font-hand); font-size: 1.16rem; color: var(--night-soft); margin-block-start: 2px; }
+
+.mode { position: relative; display: block; width: 100%; text-align: start; }
+.mode__in { position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; padding: 15px 16px; }
+
+/* עיגול נייר צבעוני שנושא את האייקון */
+.mode__badge {
+  position: relative;
+  display: grid; place-items: center;
+  width: 46px; height: 46px; flex: none;
+  color: #FFF6EC;
+}
+.mode__badge i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: var(--c, var(--sage));
+  filter: url(#torn2) drop-shadow(0 2px 2px rgba(37,56,74,.2));
+}
+.mode__badge .ic { position: relative; z-index: 1; width: 23px; height: 23px; }
+
+.mode__txt { flex: 1; min-width: 0; }
+.mode__t { font-family: var(--font-display); font-size: 1.16rem; line-height: 1.25; }
+.mode__d { font-size: .87rem; color: var(--night-soft); line-height: 1.4; }
+
+.mode__best { text-align: center; flex: none; padding-inline-start: 6px; }
+.mode__best b { display: block; font-family: var(--font-display); font-size: 1.28rem; line-height: 1; color: var(--terra); }
+.mode__best span { font-size: .64rem; font-weight: 700; color: var(--night-soft); }
+
+.modes__foot { margin-block-start: auto; display: grid; gap: 11px; justify-items: center; }
+
+.seg-label { font-family: var(--font-hand); font-size: 1.06rem; color: var(--night-soft); text-align: center; }
+.seg { position: relative; display: flex; padding: 4px; gap: 2px; }
+.seg__bg { position: absolute; inset: 0; background: rgba(251,244,228,.8); border-radius: var(--r-pill); filter: url(#torn2) var(--lift-1); }
+.seg button { position: relative; z-index: 1; flex: 1; padding: 7px 4px; border-radius: var(--r-pill); font-size: .84rem; font-weight: 700; color: var(--night-soft); }
+.seg button[aria-pressed="true"] { background: var(--night); color: var(--cream); }
+
+/* ══════════════════════════════════════════════════════
+   מסך 3 — המשחק
+   ══════════════════════════════════════════════════════ */
+.scr--game { gap: 15px; }
+.hud { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.q-label { text-align: center; font-family: var(--font-hand); font-size: 1.24rem; color: var(--night-soft); }
+
+/* הדגל — פיסת נייר עם סרט בשתי הפינות */
+.flag-cut { position: relative; width: min(100%, 244px); margin-inline: auto; }
+.flag-cut__in { position: relative; z-index: 1; padding: 12px; }
+.flag-cut img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1px; box-shadow: 0 1px 4px rgba(37,56,74,.22); }
+
+/* ── ריבועי האותיות ── */
+.answer { text-align: center; }
+.tiles { --tw: 40px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; }
+.word { display: flex; gap: 7px; }
+
+.tile {
+  position: relative;
+  display: grid; place-items: center;
+  width: var(--tw); height: calc(var(--tw) * 1.1);
+  font-family: var(--font-display);
+  font-size: calc(var(--tw) * .56);
+  color: var(--night);
+}
+.tile i {
+  position: absolute; inset: 0;
+  background: rgba(227, 208, 174, .75);
+  filter: url(#torn2) drop-shadow(0 2px 2px rgba(37,56,74,.14));
+}
+.tile span { position: relative; z-index: 1; }
+/* סיבוב קל ומתחלף — כמו פתקים שנחתכו ביד */
+.tile:nth-child(odd)  { transform: rotate(-1.6deg); }
+.tile:nth-child(even) { transform: rotate(1.4deg); }
+
+.tile.is-filled i { background: var(--cream); }
+.tile.is-cursor i { background: var(--cream); box-shadow: inset 0 -4px 0 var(--mustard); }
+.tile.is-right  i { background: #DCEBDF; box-shadow: inset 0 -4px 0 var(--sage); }
+.tile.is-right    { color: var(--sage-d); }
+.tile.is-wrong  i { background: #F6DED4; box-shadow: inset 0 -4px 0 var(--terra); }
+.tile.is-wrong    { color: var(--terra-d); }
+
+.answer__note { margin-block-start: 10px; font-family: var(--font-hand); font-size: 1.1rem; color: var(--night-soft); }
+
+/* ── רמזים — פיסות נייר צבעוניות ── */
+.hints { display: grid; gap: 9px; }
+.hint { position: relative; display: block; width: 100%; text-align: start; }
+.hint__bg { position: absolute; inset: 0; background: var(--c, var(--sage)); filter: url(#torn2) drop-shadow(0 3px 0 var(--cd, var(--sage-d))) drop-shadow(0 7px 9px rgba(37,56,74,.16)); }
+.hint__in { position: relative; z-index: 1; display: flex; align-items: center; gap: 11px; padding: 11px 15px; color: #FFF6EC; }
+.hint__t { flex: 1; font-size: .98rem; font-weight: 800; }
+.hint .ic { width: 21px; height: 21px; }
+.hint__lock .ic { width: 16px; height: 16px; opacity: .7; }
+
+.hint--open .hint__bg { background: var(--cream); filter: url(#torn2) var(--lift-1); }
+.hint--open .hint__in { color: var(--night); }
+.hint--open .hint__t { font-weight: 500; font-size: .88rem; color: var(--night-soft); }
+.hint__val { font-family: var(--font-display); font-size: 1.04rem; color: var(--sage-d); }
+.hint--open .ic { color: var(--sage-d); }
+
+.hints__cost { text-align: center; font-family: var(--font-hand); font-size: 1.02rem; color: var(--night-soft); }
+.game__foot { margin-block-start: auto; display: grid; gap: 10px; justify-items: center; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 4 — הצלחה
+   ══════════════════════════════════════════════════════ */
+.scr--win { gap: 13px; align-items: center; text-align: center; }
+
+/* קונפטי של צורות נייר גזורות */
+.confetti-cut { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+.cf { position: absolute; filter: url(#torn2); opacity: .9; }
+.cf--sq  { width: 15px; height: 15px; }
+.cf--st  { width: 24px; height: 8px; border-radius: var(--r-pill); }
+.cf--ci  { width: 13px; height: 13px; border-radius: 50%; }
+
+.win__cheer { position: relative; z-index: 2; font-family: var(--font-display); font-size: 1.5rem; color: var(--terra); }
+
+.win__flag { position: relative; z-index: 2; width: 190px; margin-inline: auto; transform: rotate(-2deg); }
+.win__flag .pc__in { padding: 10px; }
+.win__flag img { width: 100%; aspect-ratio: 3/2; object-fit: cover; box-shadow: 0 1px 4px rgba(37,56,74,.24); }
+
+.win__name { position: relative; z-index: 2; font-family: var(--font-display); font-size: 2.1rem; line-height: 1.15; }
+
+.gain { position: relative; z-index: 2; display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 22px; color: #FFF6EC; }
+.gain__bg { position: absolute; inset: 0; background: var(--sage); border-radius: var(--r-pill); filter: url(#torn2) drop-shadow(0 3px 0 var(--sage-d)); }
+.gain > span:not(.gain__bg) { position: relative; z-index: 1; }
+.gain b { font-family: var(--font-display); font-size: 1.34rem; direction: ltr; }
+
+.facts { position: relative; z-index: 2; width: 100%; }
+.facts__in { position: relative; z-index: 1; padding: 15px 17px 16px; text-align: start; }
+.facts__t { font-family: var(--font-display); font-size: 1rem; margin-block-end: 9px; padding-block-end: 8px; border-block-end: 2px dotted rgba(37,56,74,.22); }
+.facts__row { display: flex; align-items: center; gap: 9px; padding-block: 5px; }
+.facts__row dt { display: flex; align-items: center; gap: 7px; font-size: .88rem; font-weight: 700; color: var(--night-soft); flex: none; }
+.facts__row dt .ic { width: 16px; height: 16px; }
+.facts__row .lead { flex: 1; height: 2px; border-block-end: 2px dotted rgba(37,56,74,.2); }
+.facts__row dd { font-family: var(--font-display); font-size: .98rem; flex: none; }
+.facts__fun {
+  display: flex; gap: 9px;
+  margin-block-start: 12px; padding-block-start: 11px;
+  border-block-start: 2px dotted rgba(37,56,74,.22);
+  font-family: var(--font-hand); font-size: 1.14rem; line-height: 1.5;
+  color: var(--night-soft);
+}
+.facts__fun .ic { width: 18px; height: 18px; color: var(--mustard-d); flex: none; margin-block-start: 4px; }
+
+.win__foot { margin-block-start: auto; width: 100%; display: grid; gap: 10px; justify-items: center; padding-block-start: 12px; position: relative; z-index: 2; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 5 — סיכום המרוץ
+   ══════════════════════════════════════════════════════ */
+.scr--result { gap: 17px; align-items: center; justify-content: center; text-align: center; }
+.card-big { position: relative; width: 100%; }
+.card-big .pc__in { padding: 26px 20px 20px; }
+.card-big__num { font-family: var(--font-display); font-size: 4.3rem; line-height: .95; color: var(--terra); direction: ltr; }
+.card-big__cap { font-family: var(--font-hand); font-size: 1.24rem; color: var(--night-soft); margin-block-start: 4px; }
+.card-big__rows { margin-block-start: 18px; padding-block-start: 15px; border-block-start: 2px dotted rgba(37,56,74,.22); display: grid; gap: 8px; }
+.rw { display: flex; align-items: center; gap: 9px; font-size: .92rem; }
+.rw .k { display: flex; align-items: center; gap: 7px; color: var(--night-soft); font-weight: 700; flex: none; }
+.rw .k .ic { width: 16px; height: 16px; }
+.rw .lead { flex: 1; height: 2px; border-block-end: 2px dotted rgba(37,56,74,.2); }
+.rw .v { font-family: var(--font-display); direction: ltr; flex: none; }
+
+.record { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; color: #4A3308; font-weight: 800; font-size: .95rem; }
+.record__bg { position: absolute; inset: 0; background: var(--mustard); border-radius: var(--r-pill); filter: url(#torn2) drop-shadow(0 3px 0 var(--mustard-d)); }
+.record > span:not(.record__bg) { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+.record .ic { width: 18px; height: 18px; }
+
+.result__foot { margin-block-start: auto; width: 100%; display: grid; gap: 10px; justify-items: center; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 6 — האוסף
+   ══════════════════════════════════════════════════════ */
+.scr--book { gap: 14px; }
+.book__head { display: flex; align-items: center; gap: 12px; }
+.book__head .ic { width: 30px; height: 30px; color: var(--terra); flex: none; }
+.book__count { font-family: var(--font-display); font-size: 1.36rem; line-height: 1.1; }
+.book__count small { font-family: var(--font-ui); font-size: .78rem; font-weight: 700; color: var(--night-soft); }
+
+.meter { position: relative; height: 11px; margin-block-start: 6px; }
+.meter__bg { position: absolute; inset: 0; background: rgba(37,56,74,.13); border-radius: var(--r-pill); filter: url(#torn2); }
+.meter i { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--mustard); border-radius: var(--r-pill); filter: url(#torn2); }
+
+.book__scroll { flex: 1; overflow: hidden; display: grid; gap: 14px; align-content: start; }
+.cont__bar { display: flex; align-items: center; gap: 9px; margin-block-end: 8px; }
+.cont__name { font-family: var(--font-display); font-size: 1rem; flex: none; }
+.cont__line { flex: 1; height: 2px; border-block-end: 2px dotted rgba(37,56,74,.24); }
+.cont__n { font-size: .76rem; font-weight: 800; color: var(--night-soft); direction: ltr; flex: none; }
+
+.book__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.slot { position: relative; aspect-ratio: 3 / 2; display: grid; place-items: center; }
+.slot i { position: absolute; inset: 0; background: rgba(37,56,74,.09); filter: url(#torn2); }
+.slot span { position: relative; z-index: 1; font-family: var(--font-display); color: rgba(37,56,74,.3); font-size: 1rem; }
+.slot img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.slot--got i { background: var(--cream); filter: url(#torn2) var(--lift-1); }
+.slot--got { padding: 2px; }
+.slot:nth-child(3n)   { transform: rotate(-1.4deg); }
+.slot:nth-child(4n+1) { transform: rotate(1.2deg); }
+
+.book__foot { padding-block-start: 4px; display: grid; justify-items: center; }
+
+/* ══════════════════════════════════════════════════════
+   השוואה — השפה הישנה
+   ══════════════════════════════════════════════════════ */
+.phone__body--old { background: linear-gradient(180deg, #4EC5F1 0%, #7DE2FC 55%, #BFF1FF 100%); }
+.scr--old { font-family: 'Fredoka', 'Varela Round', 'Arial Hebrew', system-ui, sans-serif; color: #1B3A4B; gap: 16px; padding: 18px 18px 24px; }
+.old-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 600; font-size: 1.02rem; box-shadow: 0 4px 0 rgba(27,79,114,.13); }
+.old-prompt { text-align: center; font-size: 1.12rem; font-weight: 500; color: #fff; text-shadow: 0 2px 0 rgba(27,79,114,.34); }
+.old-card { width: min(100%, 244px); margin-inline: auto; padding: 12px; background: #fff; border-radius: 28px; box-shadow: 0 6px 0 rgba(27,79,114,.14), 0 10px 24px rgba(27,58,75,.18); }
+.old-card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 14px; border: 3px solid rgba(27,79,114,.14); }
+.old-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+.old-tile { display: grid; place-items: center; width: 38px; height: 47px; background: #fff; border: 3px solid rgba(27,79,114,.22); border-radius: 14px; box-shadow: 0 4px 0 rgba(27,79,114,.14); font-size: 24px; font-weight: 600; }
+.old-tile.f { border-color: #2FA8DC; }
+.old-hint { display: flex; align-items: center; gap: 12px; padding: 0 18px; height: 60px; border-radius: 20px; background: #FF8A3D; color: #fff; box-shadow: 0 6px 0 #C9601E, 0 10px 24px rgba(27,58,75,.18); }
+.old-hint b { flex: 1; font-size: 1.05rem; font-weight: 600; text-shadow: 0 2px 0 rgba(0,0,0,.14); }
+.old-hint i { font-style: normal; font-size: 1.6rem; }
+.old-btn { width: 100%; padding: 15px 28px; border-radius: 999px; background: #4CD964; color: #fff; font-size: 1.15rem; font-weight: 600; text-shadow: 0 2px 0 rgba(0,0,0,.16); box-shadow: 0 6px 0 #2FA548, 0 10px 24px rgba(27,58,75,.18); text-align: center; }
+.old-note { text-align: center; font-size: .95rem; color: #fff; opacity: .9; text-shadow: 0 1px 0 rgba(27,79,114,.3); }
+.old-foot { margin-block-start: auto; display: grid; gap: 10px; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.note { background: #2A323C; border: 1px solid #39434F; border-inline-start: 3px solid var(--terra); border-radius: 10px; padding: 16px 18px; }
+.note h3 { font-size: .98rem; color: #fff; margin-block-end: 7px; }
+.note p { font-size: .89rem; color: #A6B1BE; line-height: 1.6; }
+.note code { font-family: ui-monospace, monospace; font-size: .85em; background: #333C48; padding: 1px 5px; border-radius: 4px; direction: ltr; display: inline-block; }
+.note--warn { border-inline-start-color: var(--mustard); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ פילטרים ואייקונים ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- קצה נייר קרוע: רעש → הזזת פיקסלים. שלושה seed שונים
+         כדי ששתי פיסות נייר סמוכות לא ייגזרו בדיוק אותו דבר. -->
+    <filter id="torn" x="-8%" y="-16%" width="116%" height="132%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.036" numOctaves="4" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="torn2" x="-8%" y="-16%" width="116%" height="132%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022 0.05" numOctaves="3" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="torn3" x="-8%" y="-16%" width="116%" height="132%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.03" numOctaves="4" seed="41" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.4 3.2-1.6 4.3-3 6-1.6 1.9-2 3.4-2 5a5 5 0 0 0 10 0c0-2-.7-3.2-1.6-4.3.2 1.4-.5 2.3-1.3 2.5.6-2.8-1.1-6.4-2.1-9.2z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.6"/><path d="M12 9.6v4l2.4 1.7M9.4 2.9h5.2M12 2.9v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.3 2.4 3.4 5.4 3.4 8.6s-1.1 6.2-3.4 8.6c-2.3-2.4-3.4-5.4-3.4-8.6S9.7 5.8 12 3.4z"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3.4 9.6L12 4l8.6 5.6M5.6 9.6v8.8M10 9.6v8.8M14 9.6v8.8M18.4 9.6v8.8M3 19.6h18"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.3" r="3.3"/><path d="M3.2 19.4c0-3.2 2.6-5.2 5.8-5.2s5.8 2 5.8 5.2"/><path d="M16 5.4a3.3 3.3 0 0 1 0 6M17.4 14.6c2 .7 3.4 2.4 3.4 4.8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.4 3.6h9.2v5.2a4.6 4.6 0 0 1-9.2 0z"/><path d="M7.4 5.2H4.6v1.6a3 3 0 0 0 2.8 3M16.6 5.2h2.8v1.6a3 3 0 0 1-2.8 3M12 13.4v4M8.6 20.4h6.8l-.8-3H9.4z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="10" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.4 17.6a6.2 6.2 0 1 1 5.2 0M9.6 20.4h4.8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.6 10.6L12 3.8l8.4 6.8v9a1 1 0 0 1-1 1h-4.2v-6H8.8v6H4.6a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6v4.8h-4.8"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M17.4 5.4v13.2M15 12L5.6 5.6v12.8z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 2 2.8v12a2.6 2.6 0 0 0-2-2.4H4zM20 4.6h-6a3 3 0 0 0-2 2.8v12a2.6 2.6 0 0 1 2-2.4h6z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-1.8 5-5 1.8 1.8-5z"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.4 3.4a1.6 1.6 0 0 1 3.2 0v5.4l7.4 4.2v2.4l-7.4-2.2v4l2.6 2v1.6L12 19.6l-4.2 1.2v-1.6l2.6-2v-4l-7.4 2.2v-2.4l7.4-4.2z"/></symbol>
+    <symbol id="i-zen" viewBox="0 0 24 24"><circle cx="12" cy="5.4" r="2.4"/><path d="M12 9.4v6M6.6 11.4L12 13l5.4-1.6M8.4 20.6L12 15.4l3.6 5.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="doc-head">
+    <h1>Seek Flags — קולאז' נייר גזור</h1>
+    <p>כיוון עיצובי 2 מתוך 3 · מוקאפ ויזואלי בלבד · ללא JavaScript</p>
+    <div class="warn">להשוואה מול הכיוון האחר: passport-preview.html · אף קובץ במשחק לא נגע</div>
+  </header>
+
+  <!-- ═══════ 1 · פלטה ═══════ -->
+  <section class="sec">
+    <h2><span class="num">1</span>הפלטה</h2>
+    <p class="lede">
+      צבעים שטוחים ורוויים של נייר צבעוני, בלי גרדיאנטים ובלי ברק. הבסיס הוא חול חמים
+      במקום הלבן והתכלת. כל צבע הוא "פיסת נייר" — לכן הוא אף פעם לא מבריק ואף פעם לא שקוף.
+    </p>
+    <div class="panel">
+      <div class="swatches">
+        <div class="sw"><div class="sw__chip" style="background:#EFE0C4"></div><div class="sw__meta"><div class="sw__name">חול · בסיס</div><div class="sw__hex">--sand · #EFE0C4</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#FBF4E4"></div><div class="sw__meta"><div class="sw__name">שמנת · כרטיסים</div><div class="sw__hex">--cream · #FBF4E4</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#25384A"></div><div class="sw__meta"><div class="sw__name">לילה · טקסט</div><div class="sw__hex">--night · #25384A</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#D9663F"></div><div class="sw__meta"><div class="sw__name">טרקוטה · פעולה</div><div class="sw__hex">--terra · #D9663F</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#6E9B7A"></div><div class="sw__meta"><div class="sw__name">מרווה · נכון</div><div class="sw__hex">--sage · #6E9B7A</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#E7AC3E"></div><div class="sw__meta"><div class="sw__name">חרדל · הדגשה</div><div class="sw__hex">--mustard · #E7AC3E</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#A9CFDE"></div><div class="sw__meta"><div class="sw__name">תכלת · שמיים</div><div class="sw__hex">--sky · #A9CFDE</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#7B5E82"></div><div class="sw__meta"><div class="sw__name">שזיף · רמזים</div><div class="sw__hex">--plum · #7B5E82</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · טיפוגרפיה ═══════ -->
+  <section class="sec">
+    <h2><span class="num">2</span>הטיפוגרפיה</h2>
+    <p class="lede">
+      שילוב אחר מזה של הדרכון: <b>Secular One</b> ככותרת עבה וידידותית, <b>Heebo</b> לממשק
+      (עם משקלים אמיתיים 400–800), ו-<b>Gveret Levin</b> בכתב יד לעובדות ולהערות —
+      כמו מישהו שכתב על הקולאז' בעיפרון. השורה האחרונה היא שוב מה שיש היום, להשוואה.
+    </p>
+    <div class="panel">
+      <div class="type-row">
+        <div class="type-row__label"><b>Secular One</b>כותרות ומספרים</div>
+        <div class="t-display">מצא את הדגל · 65 מדינות</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Heebo 800</b>ממשק · כפתורים</div>
+        <div class="t-ui-8">בדוק תשובה · מרוץ נגד הזמן · דלג</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Heebo 400</b>גוף הטקסט</div>
+        <div class="t-ui-4">בלי לחץ — ולומדים על כל מדינה בדרך.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Gveret Levin</b>כתב יד · עובדות והערות</div>
+        <div class="t-hand">מגדל אייפל גדל בכ-15 סנטימטרים בקיץ, כי המתכת מתרחבת בחום.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label" style="color:#D9663F"><b style="color:#E9977A">Varela Round 700</b>מה שיש היום — בולד מזויף</div>
+        <div class="t-old">בדוק תשובה · מרוץ נגד הזמן · דלג</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · אייקונים ═══════ -->
+  <section class="sec">
+    <h2><span class="num">3</span>סט האייקונים</h2>
+    <p class="lede">
+      אותו סט אייקונים כמו בכיוון הדרכון, אבל בקו עבה ומעוגל (<code>stroke-width: 2.6</code>)
+      במקום קו דק — כדי שיישבו על נייר גזור ולא ייראו עדינים מדי לידו.
+    </p>
+    <div class="panel">
+      <div class="icon-grid">
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-star"/></svg><span class="was">⭐</span><span>ניקוד</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-flame"/></svg><span class="was">🔥</span><span>רצף</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-target"/></svg><span class="was">🎯</span><span>סבב</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-check"/></svg><span class="was">✅</span><span>נכון</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-timer"/></svg><span class="was">⏱️</span><span>זמן</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-globe"/></svg><span class="was">🌍</span><span>יבשת</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-landmark"/></svg><span class="was">🏛️</span><span>בירה</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-people"/></svg><span class="was">👥</span><span>אוכלוסייה</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-trophy"/></svg><span class="was">🏆</span><span>שיא</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-lock"/></svg><span class="was">🔒</span><span>נעול</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-bulb"/></svg><span class="was">💡</span><span>עובדה</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-home"/></svg><span class="was">🏠</span><span>בית</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-replay"/></svg><span class="was">🔁</span><span>שוב</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-skip"/></svg><span class="was">⏭</span><span>דלג</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-plane"/></svg><span class="was">✈️</span><span>מרוץ</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-zen"/></svg><span class="was">🧘</span><span>רגוע</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-book"/></svg><span class="was">📕</span><span>האוסף</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-compass"/></svg><span class="was">🧭</span><span>מסע</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · המסכים ═══════ -->
+  <section class="sec">
+    <h2><span class="num">4</span>ששת המסכים</h2>
+    <p class="lede">
+      אותו תוכן אמיתי מ-<code>js/data.js</code> ואותם ששת המסכים כמו בכיוון הדרכון,
+      כדי שההשוואה תהיה הוגנת. כל קצה קרוע כאן הוא <code>feDisplacementMap</code> אמיתי — לא תמונה.
+    </p>
+
+    <div class="phones">
+
+      <!-- ───── מסך 1: נוף קולאז' ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>1 · פתיחה</b><span>נוף בשכבות נייר</span></div>
+        <div class="phone__body">
+          <div class="scene">
+            <div class="scene__sky"></div>
+            <span class="scene__sun"></span>
+            <span class="scene__cloud scene__cloud--1"></span>
+            <span class="scene__cloud scene__cloud--2"></span>
+
+            <div class="scene__layer scene__layer--far">
+              <svg viewBox="0 0 360 130" preserveAspectRatio="none"><path d="M0 76 L52 26 L96 66 L142 14 L196 70 L240 38 L292 78 L340 44 L360 72 V130 H0 Z" fill="#5D7385"/></svg>
+            </div>
+            <div class="scene__layer scene__layer--mid">
+              <svg viewBox="0 0 360 120" preserveAspectRatio="none"><path d="M0 62 C58 22 108 78 170 48 C226 20 274 74 330 40 L360 54 V120 H0 Z" fill="#6E9B7A"/></svg>
+            </div>
+            <div class="scene__layer scene__layer--near">
+              <svg viewBox="0 0 360 120" preserveAspectRatio="none"><path d="M0 54 C70 92 128 26 202 52 C262 74 306 34 360 60 V120 H0 Z" fill="#D9663F"/></svg>
+            </div>
+          </div>
+
+          <div class="scr scr--splash">
+            <div class="banner pc">
+              <span class="pc__bg pc__bg--3"></span>
+              <span class="tape tape--a"></span>
+              <span class="tape tape--b tape--sky"></span>
+              <div class="pc__in">
+                <div class="banner__t">מצא את הדגל</div>
+                <div class="banner__l">SEEK FLAGS</div>
+              </div>
+            </div>
+
+            <p class="splash__sub">65 מדינות מחכות שתגלה אותן</p>
+
+            <div class="splash__acts">
+              <button class="btn btn--wide"><span class="btn__bg"></span><span>יוצאים לדרך!</span></button>
+              <button class="btn btn--quiet btn--wide"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-book"/></svg> האוסף שלי</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 2: בחירת מצב ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>2 · בחירת מצב</b><span>פתקים גזורים</span></div>
+        <div class="phone__body">
+          <div class="sheet"></div>
+          <div class="scr scr--modes">
+            <div class="pg-head">
+              <h2>איך בא לך לשחק?</h2>
+              <p>בוחרים — ויוצאים לדרך</p>
+            </div>
+
+            <button class="mode pc">
+              <span class="pc__bg"></span>
+              <span class="tape tape--a tape--sky"></span>
+              <span class="mode__in">
+                <span class="mode__badge" style="--c:var(--sage)"><i></i><svg class="ic"><use href="#i-zen"/></svg></span>
+                <span class="mode__txt">
+                  <span class="mode__t">לוקח את הזמן</span>
+                  <span class="mode__d">בלי לחץ — ולומדים על כל מדינה</span>
+                </span>
+                <span class="mode__best"><b>1,240</b><span>השיא שלך</span></span>
+              </span>
+            </button>
+
+            <button class="mode pc">
+              <span class="pc__bg pc__bg--2"></span>
+              <span class="tape tape--b"></span>
+              <span class="mode__in">
+                <span class="mode__badge" style="--c:var(--terra)"><i></i><svg class="ic ic--fill"><use href="#i-plane"/></svg></span>
+                <span class="mode__txt">
+                  <span class="mode__t">מרוץ נגד הזמן</span>
+                  <span class="mode__d">60 שניות — כמה מדינות תספיקו?</span>
+                </span>
+                <span class="mode__best"><b>9</b><span>השיא שלך</span></span>
+              </span>
+            </button>
+
+            <button class="mode pc">
+              <span class="pc__bg"></span>
+              <span class="tape tape--a"></span>
+              <span class="mode__in">
+                <span class="mode__badge" style="--c:var(--plum)"><i></i><svg class="ic"><use href="#i-compass"/></svg></span>
+                <span class="mode__txt">
+                  <span class="mode__t">מסע ביבשת</span>
+                  <span class="mode__d">כל מדינות אירופה — עד שמסיימים</span>
+                </span>
+                <span class="mode__best"><b>4/6</b><span>יבשות</span></span>
+              </span>
+            </button>
+
+            <div class="modes__foot">
+              <div style="width:100%">
+                <div class="seg-label">רמת קושי</div>
+                <div class="seg">
+                  <span class="seg__bg"></span>
+                  <button aria-pressed="false">קל</button>
+                  <button aria-pressed="true">בינוני</button>
+                  <button aria-pressed="false">מאתגר</button>
+                  <button aria-pressed="false">הכול</button>
+                </div>
+              </div>
+              <button class="btn btn--quiet"><span class="btn__bg"></span><span>חזרה</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 3: המשחק ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>3 · המשחק</b><span>הדגל מודבק בסרט</span></div>
+        <div class="phone__body">
+          <div class="sheet"></div>
+          <div class="scr scr--game">
+            <div class="hud">
+              <span class="chip"><span class="chip__bg"></span><svg class="ic ic--fill"><use href="#i-star"/></svg><b>340</b></span>
+              <span class="chip chip--hot"><span class="chip__bg"></span><svg class="ic ic--fill"><use href="#i-flame"/></svg><b>5</b></span>
+              <span class="chip"><span class="chip__bg"></span><svg class="ic"><use href="#i-target"/></svg><b>7</b></span>
+            </div>
+
+            <p class="q-label">איזו מדינה מסתתרת כאן?</p>
+
+            <div class="flag-cut pc">
+              <span class="pc__bg pc__bg--3"></span>
+              <span class="tape tape--a"></span>
+              <span class="tape tape--b tape--sky"></span>
+              <div class="pc__in"><img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת"></div>
+            </div>
+
+            <div class="answer">
+              <div class="tiles">
+                <span class="word">
+                  <span class="tile is-filled"><i></i><span>צ</span></span>
+                  <span class="tile is-filled"><i></i><span>ר</span></span>
+                  <span class="tile is-cursor"><i></i><span></span></span>
+                  <span class="tile"><i></i><span></span></span>
+                </span>
+              </div>
+              <p class="answer__note">גע בריבועים והתחל להקליד</p>
+            </div>
+
+            <p class="hints__cost">כל רמז עולה 25 נקודות</p>
+            <div class="hints">
+              <button class="hint hint--open">
+                <span class="pc__bg pc__bg--2"></span>
+                <span class="hint__in">
+                  <svg class="ic"><use href="#i-globe"/></svg>
+                  <span class="hint__t">יבשת</span>
+                  <span class="hint__val">אירופה</span>
+                </span>
+              </button>
+              <button class="hint" style="--c:var(--plum); --cd:var(--plum-d)">
+                <span class="hint__bg"></span>
+                <span class="hint__in">
+                  <svg class="ic"><use href="#i-landmark"/></svg>
+                  <span class="hint__t">מהי עיר הבירה?</span>
+                  <span class="hint__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+                </span>
+              </button>
+              <button class="hint" style="--c:var(--plum); --cd:var(--plum-d)">
+                <span class="hint__bg"></span>
+                <span class="hint__in">
+                  <svg class="ic"><use href="#i-people"/></svg>
+                  <span class="hint__t">כמה אנשים גרים שם?</span>
+                  <span class="hint__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="game__foot">
+              <button class="btn btn--sage btn--wide"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-check"/></svg> בדוק תשובה</span></button>
+              <button class="btn btn--quiet"><span class="btn__bg"></span><span><svg class="ic ic--fill"><use href="#i-skip"/></svg> דלג</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 4: הצלחה ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>4 · הצלחה</b><span>קונפטי של נייר גזור</span></div>
+        <div class="phone__body">
+          <div class="sheet"></div>
+
+          <div class="confetti-cut">
+            <span class="cf cf--sq" style="background:var(--terra);   top:38px;  right:32px;  transform:rotate(18deg)"></span>
+            <span class="cf cf--st" style="background:var(--sage);    top:62px;  right:88px;  transform:rotate(-24deg)"></span>
+            <span class="cf cf--ci" style="background:var(--mustard); top:34px;  left:56px;"></span>
+            <span class="cf cf--sq" style="background:var(--plum);    top:84px;  left:26px;   transform:rotate(-12deg)"></span>
+            <span class="cf cf--st" style="background:var(--mustard); top:126px; right:20px;  transform:rotate(38deg)"></span>
+            <span class="cf cf--ci" style="background:var(--terra);   top:150px; left:20px;"></span>
+            <span class="cf cf--sq" style="background:var(--sage);    top:196px; right:14px;  transform:rotate(28deg)"></span>
+            <span class="cf cf--st" style="background:var(--sky);     top:172px; left:44px;   transform:rotate(-16deg)"></span>
+          </div>
+
+          <div class="scr scr--win">
+            <p class="win__cheer">איזה רצף! כל הכבוד</p>
+
+            <div class="win__flag pc">
+              <span class="pc__bg pc__bg--3"></span>
+              <span class="tape tape--a"></span>
+              <span class="tape tape--b tape--sky"></span>
+              <div class="pc__in"><img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת"></div>
+            </div>
+
+            <h2 class="win__name">צרפת</h2>
+
+            <div class="gain"><span class="gain__bg"></span><span><b>+100</b></span><span>נקודות</span></div>
+
+            <div class="facts pc">
+              <span class="pc__bg"></span>
+              <div class="facts__in">
+                <div class="facts__t">מה למדנו?</div>
+                <dl>
+                  <div class="facts__row">
+                    <dt><svg class="ic"><use href="#i-globe"/></svg> יבשת</dt>
+                    <span class="lead"></span>
+                    <dd>אירופה</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt><svg class="ic"><use href="#i-landmark"/></svg> בירה</dt>
+                    <span class="lead"></span>
+                    <dd>פריז</dd>
+                  </div>
+                  <div class="facts__row">
+                    <dt><svg class="ic"><use href="#i-people"/></svg> אוכלוסייה</dt>
+                    <span class="lead"></span>
+                    <dd>68 מיליון</dd>
+                  </div>
+                </dl>
+                <p class="facts__fun">
+                  <svg class="ic"><use href="#i-bulb"/></svg>
+                  מגדל אייפל גדל בכ-15 סנטימטרים בקיץ, כי המתכת מתרחבת בחום.
+                </p>
+              </div>
+            </div>
+
+            <div class="win__foot">
+              <button class="btn btn--sage btn--wide"><span class="btn__bg"></span><span>למדינה הבאה</span></button>
+              <button class="btn btn--quiet"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-home"/></svg> בחירת משחק</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 5: סיכום המרוץ ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>5 · סיכום המרוץ</b><span>כרטיס גדול גזור</span></div>
+        <div class="phone__body">
+          <div class="sheet"></div>
+          <div class="scr scr--result">
+            <div class="card-big pc">
+              <span class="pc__bg pc__bg--3"></span>
+              <span class="tape tape--a"></span>
+              <span class="tape tape--b tape--sky"></span>
+              <div class="pc__in">
+                <div class="card-big__num">11</div>
+                <div class="card-big__cap">מדינות ניחשתם נכון</div>
+
+                <div class="card-big__rows">
+                  <div class="rw">
+                    <span class="k"><svg class="ic ic--fill"><use href="#i-star"/></svg> ניקוד</span>
+                    <span class="lead"></span>
+                    <span class="v">960</span>
+                  </div>
+                  <div class="rw">
+                    <span class="k"><svg class="ic"><use href="#i-trophy"/></svg> השיא שלך</span>
+                    <span class="lead"></span>
+                    <span class="v">11</span>
+                  </div>
+                  <div class="rw">
+                    <span class="k"><svg class="ic"><use href="#i-book"/></svg> מדינות חדשות</span>
+                    <span class="lead"></span>
+                    <span class="v">3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="record"><span class="record__bg"></span><span><svg class="ic"><use href="#i-trophy"/></svg> שיא חדש!</span></div>
+
+            <div class="result__foot">
+              <button class="btn btn--wide"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-replay"/></svg> עוד סיבוב</span></button>
+              <button class="btn btn--quiet"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-home"/></svg> בחירת משחק</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 6: האוסף ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>6 · האוסף שלי</b><span>מסך חדש</span></div>
+        <div class="phone__body">
+          <div class="sheet"></div>
+          <div class="scr scr--book">
+            <div class="book__head">
+              <svg class="ic"><use href="#i-book"/></svg>
+              <div style="flex:1">
+                <div class="book__count">24 <small>מתוך 65 מדינות</small></div>
+                <div class="meter"><span class="meter__bg"></span><i style="width:37%"></i></div>
+              </div>
+            </div>
+
+            <div class="book__scroll">
+              <div>
+                <div class="cont__bar">
+                  <span class="cont__name">אירופה</span>
+                  <span class="cont__line"></span>
+                  <span class="cont__n">11 / 24</span>
+                </div>
+                <div class="book__grid">
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/fr.png" alt=""></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/it.png" alt=""></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/es.png" alt=""></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/de.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/gr.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/nl.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/ch.png" alt=""></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="cont__bar">
+                  <span class="cont__name">אסיה</span>
+                  <span class="cont__line"></span>
+                  <span class="cont__n">6 / 17</span>
+                </div>
+                <div class="book__grid">
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/il.png" alt=""></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/jp.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/in.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/th.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/sg.png" alt=""></span>
+                  <span class="slot"><i></i><span>?</span></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="cont__bar">
+                  <span class="cont__name">אוקיאניה</span>
+                  <span class="cont__line"></span>
+                  <span class="cont__n">3 / 3</span>
+                </div>
+                <div class="book__grid">
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/au.png" alt=""></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/nz.png" alt=""></span>
+                  <span class="slot slot--got"><i></i><img src="https://flagcdn.com/w80/fj.png" alt=""></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="book__foot">
+              <button class="btn btn--quiet"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-home"/></svg> חזרה</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · השוואה ═══════ -->
+  <section class="sec">
+    <h2><span class="num">5</span>ישן מול חדש — אותו מסך בדיוק</h2>
+    <p class="lede">אותו רגע במשחק, אותה מדינה, אותן ארבע אותיות. מימין מה שיש היום, משמאל הקולאז'.</p>
+
+    <div class="phones">
+      <div class="phone">
+        <div class="phone__cap"><b>היום</b><span>index.html הנוכחי</span></div>
+        <div class="phone__body phone__body--old">
+          <div class="scr scr--old">
+            <div class="hud" style="gap:8px">
+              <span class="old-chip">⭐ 340</span>
+              <span class="old-chip">🔥 5</span>
+              <span class="old-chip">🎯 7</span>
+            </div>
+            <p class="old-prompt">איזו מדינה מסתתרת כאן?</p>
+            <div class="old-card"><img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת"></div>
+            <div class="old-tiles">
+              <span class="old-tile f">צ</span>
+              <span class="old-tile f">ר</span>
+              <span class="old-tile" style="border-color:#FF8A3D"></span>
+              <span class="old-tile"></span>
+            </div>
+            <p class="old-note">👆 גע במלבנים והתחל להקליד</p>
+            <div class="old-hint"><i>🌍</i><b>באיזו יבשת?</b><i>🔒</i></div>
+            <div class="old-hint"><i>🏛️</i><b>מהי עיר הבירה?</b><i>🔒</i></div>
+            <div class="old-foot">
+              <div class="old-btn">בדוק תשובה ✓</div>
+              <p class="old-note">דלג ⏭</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone__cap"><b>ההצעה</b><span>קולאז' נייר גזור</span></div>
+        <div class="phone__body">
+          <div class="sheet"></div>
+          <div class="scr scr--game">
+            <div class="hud">
+              <span class="chip"><span class="chip__bg"></span><svg class="ic ic--fill"><use href="#i-star"/></svg><b>340</b></span>
+              <span class="chip chip--hot"><span class="chip__bg"></span><svg class="ic ic--fill"><use href="#i-flame"/></svg><b>5</b></span>
+              <span class="chip"><span class="chip__bg"></span><svg class="ic"><use href="#i-target"/></svg><b>7</b></span>
+            </div>
+            <p class="q-label">איזו מדינה מסתתרת כאן?</p>
+            <div class="flag-cut pc">
+              <span class="pc__bg pc__bg--3"></span>
+              <span class="tape tape--a"></span>
+              <span class="tape tape--b tape--sky"></span>
+              <div class="pc__in"><img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת"></div>
+            </div>
+            <div class="answer">
+              <div class="tiles">
+                <span class="word">
+                  <span class="tile is-filled"><i></i><span>צ</span></span>
+                  <span class="tile is-filled"><i></i><span>ר</span></span>
+                  <span class="tile is-cursor"><i></i><span></span></span>
+                  <span class="tile"><i></i><span></span></span>
+                </span>
+              </div>
+              <p class="answer__note">גע בריבועים והתחל להקליד</p>
+            </div>
+            <p class="hints__cost">כל רמז עולה 25 נקודות</p>
+            <div class="hints">
+              <button class="hint" style="--c:var(--plum); --cd:var(--plum-d)">
+                <span class="hint__bg"></span>
+                <span class="hint__in">
+                  <svg class="ic"><use href="#i-globe"/></svg>
+                  <span class="hint__t">באיזו יבשת?</span>
+                  <span class="hint__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+                </span>
+              </button>
+              <button class="hint" style="--c:var(--plum); --cd:var(--plum-d)">
+                <span class="hint__bg"></span>
+                <span class="hint__in">
+                  <svg class="ic"><use href="#i-landmark"/></svg>
+                  <span class="hint__t">מהי עיר הבירה?</span>
+                  <span class="hint__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+                </span>
+              </button>
+            </div>
+            <div class="game__foot">
+              <button class="btn btn--sage btn--wide"><span class="btn__bg"></span><span><svg class="ic"><use href="#i-check"/></svg> בדוק תשובה</span></button>
+              <button class="btn btn--quiet"><span class="btn__bg"></span><span><svg class="ic ic--fill"><use href="#i-skip"/></svg> דלג</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · מצבי הריבועים ═══════ -->
+  <section class="sec">
+    <h2><span class="num">6</span>מצבי ריבועי האותיות</h2>
+    <p class="lede">
+      כל ריבוע נגזר בנפרד ומסובב במעט לסירוגין — כמו פתקים שנחתכו ביד.
+      <b>איחוד האמירויות</b> הוא השם הארוך ביותר בדאטה (15 תווים).
+    </p>
+    <div class="panel">
+      <div style="display:grid; gap:24px; background:var(--sand); border-radius:12px; padding:28px 20px">
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:40px">
+            <span class="word">
+              <span class="tile is-filled"><i></i><span>צ</span></span>
+              <span class="tile is-filled"><i></i><span>ר</span></span>
+              <span class="tile is-cursor"><i></i><span></span></span>
+              <span class="tile"><i></i><span></span></span>
+            </span>
+          </div>
+          <p class="answer__note">בהקלדה</p>
+        </div>
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:40px">
+            <span class="word">
+              <span class="tile is-right"><i></i><span>צ</span></span>
+              <span class="tile is-right"><i></i><span>ר</span></span>
+              <span class="tile is-right"><i></i><span>פ</span></span>
+              <span class="tile is-right"><i></i><span>ת</span></span>
+            </span>
+          </div>
+          <p class="answer__note" style="color:var(--sage-d)">נכון!</p>
+        </div>
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:40px">
+            <span class="word">
+              <span class="tile is-wrong"><i></i><span>צ</span></span>
+              <span class="tile is-wrong"><i></i><span>ר</span></span>
+              <span class="tile is-wrong"><i></i><span>פ</span></span>
+              <span class="tile is-wrong"><i></i><span>ה</span></span>
+            </span>
+          </div>
+          <p class="answer__note" style="color:var(--terra-d)">לא מדויק — ננסה שוב</p>
+        </div>
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:27px">
+            <span class="word">
+              <span class="tile is-filled"><i></i><span>א</span></span><span class="tile is-filled"><i></i><span>י</span></span><span class="tile is-filled"><i></i><span>ח</span></span><span class="tile is-filled"><i></i><span>ו</span></span><span class="tile is-filled"><i></i><span>ד</span></span>
+            </span>
+            <span class="word">
+              <span class="tile is-filled"><i></i><span>ה</span></span><span class="tile is-filled"><i></i><span>א</span></span><span class="tile is-filled"><i></i><span>מ</span></span><span class="tile is-filled"><i></i><span>י</span></span><span class="tile is-filled"><i></i><span>ר</span></span><span class="tile is-filled"><i></i><span>ו</span></span><span class="tile is-filled"><i></i><span>י</span></span><span class="tile is-filled"><i></i><span>ו</span></span><span class="tile is-filled"><i></i><span>ת</span></span>
+            </span>
+          </div>
+          <p class="answer__note">השם הארוך ביותר בדאטה</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · הערות ═══════ -->
+  <section class="sec">
+    <h2><span class="num">7</span>הערות ליישום</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>הקצוות הקרועים הם קוד, לא תמונות</h3>
+        <p><code>feTurbulence</code> מייצר רעש ו-<code>feDisplacementMap</code> מזיז איתו את הפיקסלים של הקצה. שלושה <code>seed</code> שונים כדי ששתי פיסות סמוכות לא ייגזרו זהה. אפס קבצי תמונה.</p>
+      </div>
+      <div class="note note--warn">
+        <h3>המחיר: ביצועים</h3>
+        <p>זה ההבדל המעשי הגדול מול הדרכון. <code>feDisplacementMap</code> יקר, וכאן יש 20-30 אלמנטים מסוננים בו-זמנית במסך. בטלפון ישן זה עלול לגרום לגמגום בזמן אנימציה. הפתרון: לגזור מראש 3-4 צורות SVG ולהשתמש בהן חוזר עם <code>mask</code> במקום פילטר חי.</p>
+      </div>
+      <div class="note">
+        <h3>הפילטר על הרקע, לא על התוכן</h3>
+        <p>אם מחילים <code>filter</code> על הכרטיס עצמו — גם הטקסט מתעוות. לכן לכל כרטיס יש <code>.pc__bg</code> נפרד עם הפילטר, והתוכן יושב מעליו נקי. זה מוסיף אלמנט לכל רכיב.</p>
+      </div>
+      <div class="note">
+        <h3>נגישות</h3>
+        <p>לילה <code>#25384A</code> על חול <code>#EFE0C4</code> נותן כ-9.5:1 — עובר AAA. הכפתור בטרקוטה עם טקסט שמנת הוא כ-4.6:1, עובר AA לטקסט גדול; הטקסט בכפתורים גדול מספיק.</p>
+      </div>
+      <div class="note">
+        <h3>אין כאן חותמות</h3>
+        <p>הקולאז' לא מייצר מערכת אספנות באופן טבעי כמו הדרכון. מסך האוסף כאן הוא רשת רגילה — הוא עובד, אבל חסר לו הרגע של "החותמת נוחתת".</p>
+      </div>
+      <div class="note">
+        <h3>כתב היד</h3>
+        <p><code>Gveret Levin</code> משמש רק לעובדות ולהערות. הוא לא קריא מספיק לממשק, ובכוונה לא מופיע בכפתורים או במספרים.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

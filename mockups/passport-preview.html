@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seek Flags — מוקאפ עיצובי: דרכון של מגלה ארצות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   מוקאפ בלבד — אין כאן JavaScript ואין לוגיקת משחק.
+   כל מה שנראה כאן הוא HTML+CSS סטטי.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── טוקנים של מערכת העיצוב החדשה ────────────────────── */
+:root {
+  /* נייר ואטלס */
+  --paper:      #F4EBD9;
+  --paper-2:    #EADDC4;
+  --paper-edge: #D9C7A6;
+
+  /* דיו הדרכון */
+  --ink:        #1F3A5F;
+  --ink-soft:   #5B7391;
+  --ink-faint:  rgba(31, 58, 95, .16);
+
+  /* כריכה */
+  --cover:      #16324F;
+  --cover-2:    #0E2338;
+
+  /* צבעי פעולה */
+  --stamp:      #C0392B;   --stamp-dark: #96271C;
+  --go:         #2E7D5B;   --go-dark:    #1F5A41;
+  --gold:       #C9962C;   --gold-dark:  #9A7018;
+  --sea:        #2F7F86;   --sea-dark:   #1F5A60;
+
+  /* פונטים */
+  --font-display: 'Suez One', serif;
+  --font-serif:   'Frank Ruhl Libre', serif;
+  --font-ui:      'Assistant', system-ui, sans-serif;
+
+  /* מידות */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  --drop-paper: 0 2px 0 var(--paper-edge), 0 10px 22px rgba(22, 50, 79, .16);
+}
+
+/* מרקם נייר — feTurbulence כ-data URI, בלי קבצי תמונה */
+:root {
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+/* ── סביבת הסקירה (לא חלק מהמשחק) ───────────────────── */
+body {
+  font-family: var(--font-ui);
+  background: #232A33;
+  color: #E7EAEE;
+  direction: rtl;
+  line-height: 1.55;
+  padding: 40px 24px 100px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1360px; margin-inline: auto; }
+
+.doc-head { text-align: center; margin-block-end: 48px; }
+.doc-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  color: var(--gold);
+  line-height: 1.2;
+}
+.doc-head p { color: #9AA6B4; margin-block-start: 10px; font-size: 1.02rem; }
+.doc-head .warn {
+  display: inline-block;
+  margin-block-start: 18px;
+  padding: 9px 20px;
+  border-radius: var(--r-pill);
+  background: rgba(201, 150, 44, .14);
+  border: 1px solid rgba(201, 150, 44, .4);
+  color: #E5C173;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.sec { margin-block-end: 64px; }
+.sec > h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fff;
+  margin-block-end: 6px;
+}
+.sec > h2 .num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1A1F26;
+  font-size: 1rem;
+  vertical-align: 3px;
+}
+.sec > .lede { color: #9AA6B4; margin-block-end: 24px; max-width: 74ch; }
+.sec > .lede code {
+  font-family: ui-monospace, monospace;
+  font-size: .88em;
+  background: #2E3742;
+  padding: 1px 6px;
+  border-radius: 4px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.panel {
+  background: #2A323C;
+  border: 1px solid #39434F;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+/* ── לוח הצבעים ──────────────────────────────────────── */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.sw { border-radius: 10px; overflow: hidden; background: #333C48; }
+.sw__chip { height: 74px; border-block-end: 1px solid rgba(0,0,0,.25); }
+.sw__meta { padding: 9px 12px; }
+.sw__name { font-size: .84rem; font-weight: 700; }
+.sw__hex  { font-family: ui-monospace, monospace; font-size: .74rem; color: #93A0AE; direction: ltr; text-align: start; }
+
+/* ── טיפוגרפיה ───────────────────────────────────────── */
+.type-row {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  padding-block: 18px;
+  border-block-end: 1px dashed #414B58;
+}
+.type-row:last-child { border-block-end: none; }
+.type-row__label { font-size: .82rem; color: #93A0AE; line-height: 1.4; }
+.type-row__label b { display: block; color: #E7EAEE; font-size: .95rem; }
+.t-display { font-family: var(--font-display); font-size: 2.2rem; color: var(--gold); line-height: 1.25; }
+.t-serif-9 { font-family: var(--font-serif); font-weight: 900; font-size: 1.9rem; }
+.t-serif-4 { font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; color: #C7D0DA; }
+.t-ui-7    { font-family: var(--font-ui); font-weight: 700; font-size: 1.4rem; }
+.t-ui-4    { font-family: var(--font-ui); font-weight: 400; font-size: 1.05rem; color: #C7D0DA; }
+.t-old     { font-family: 'Varela Round', sans-serif; font-weight: 700; font-size: 1.4rem; color: #8C97A4; }
+
+/* ── אייקונים ────────────────────────────────────────── */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 12px;
+}
+.icon-cell {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  border-radius: 10px;
+  background: #333C48;
+  text-align: center;
+}
+.icon-cell .ic { width: 30px; height: 30px; color: var(--gold); }
+.icon-cell span { font-size: .72rem; color: #93A0AE; }
+.icon-cell .was { display: block; font-size: .95rem; }
+
+.ic {
+  width: 1em; height: 1em;
+  display: inline-block;
+  vertical-align: -.14em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ic--fill { fill: currentColor; stroke: none; }
+
+/* ══════════════════════════════════════════════════════
+   מסגרות הטלפון
+   ══════════════════════════════════════════════════════ */
+.phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  justify-content: center;
+}
+
+.phone { width: 340px; }
+
+.phone__cap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-block-end: 12px;
+  padding-inline-start: 4px;
+}
+.phone__cap b { font-size: 1.02rem; color: #fff; }
+.phone__cap span { font-size: .82rem; color: #8B96A3; }
+
+.phone__body {
+  position: relative;
+  height: 700px;
+  border-radius: 30px;
+  border: 9px solid #11161C;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0,0,0,.45);
+  background: var(--paper);
+}
+
+/* ── משטח נייר: מרקם + רשת קווי אורך/רוחב ────────────── */
+.paper-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(175deg, var(--paper) 0%, var(--paper-2) 100%);
+}
+.paper-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,   transparent 0 43px, rgba(31,58,95,.055) 43px 44px),
+    repeating-linear-gradient(90deg,  transparent 0 43px, rgba(31,58,95,.055) 43px 44px);
+}
+.paper-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise);
+  opacity: .16;
+  mix-blend-mode: multiply;
+}
+
+/* המסך עצמו — מעל שכבות הרקע */
+.scr {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 22px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════════════
+   רכיבים משותפים בשפה החדשה
+   ══════════════════════════════════════════════════════ */
+
+/* ── כפתורים ── */
+.btn {
+  --b: var(--gold);
+  --bd: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: 13px 26px;
+  border-radius: var(--r-pill);
+  background: var(--b);
+  color: #FFF9EC;
+  font-family: var(--font-ui);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 0 var(--bd), 0 8px 16px rgba(22,50,79,.2);
+}
+.btn--go   { --b: var(--go);   --bd: var(--go-dark); }
+.btn--wide { width: 100%; }
+.btn--lg   { padding: 16px 34px; font-size: 1.2rem; }
+.btn .ic   { width: 20px; height: 20px; }
+
+.btn--quiet {
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: .95rem;
+  padding: 9px 18px;
+  border: 1.5px solid var(--ink-faint);
+  box-shadow: none;
+}
+
+/* ── chips ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--r-sm);
+  background: rgba(255,253,247,.72);
+  border: 1px solid var(--ink-faint);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.chip .ic { width: 17px; height: 17px; color: var(--ink-soft); }
+.chip--hot .ic { color: var(--stamp); }
+.chip--urgent {
+  background: var(--stamp);
+  border-color: var(--stamp-dark);
+  color: #FFF1EE;
+}
+.chip--urgent .ic { color: #FFF1EE; }
+.chip b { font-variant-numeric: tabular-nums; }
+
+/* ── קו קריעה מנוקב (כרטיס טיסה) ── */
+.perf {
+  position: relative;
+}
+.perf::before, .perf::after {
+  content: '';
+  position: absolute;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  box-shadow: inset 0 1px 2px rgba(22,50,79,.25);
+}
+
+/* ══════════════════════════════════════════════════════
+   מסך 1 — כריכת הדרכון
+   ══════════════════════════════════════════════════════ */
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 22%, #24486B 0%, var(--cover) 45%, var(--cover-2) 100%);
+}
+.cover-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise);
+  opacity: .2;
+  mix-blend-mode: overlay;
+}
+
+.scr--cover {
+  color: #EFE3C8;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  padding: 34px 22px 30px;
+}
+
+/* מסגרת רדיד זהב שמקיפה את הכריכה */
+.scr--cover::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1.5px solid rgba(201,150,44,.42);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.cover__kicker {
+  font-family: var(--font-ui);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .34em;
+  color: rgba(201,150,44,.85);
+  margin-block-end: 22px;
+}
+
+.cover__emblem { width: 132px; height: 132px; color: var(--gold); }
+
+.cover__title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-block-start: 20px;
+  color: #E8C87C;
+  /* חריטת רדיד זהב: הדגשה בהירה מעל, צל חרוט מתחת */
+  text-shadow: 0 1px 0 rgba(255,235,180,.5), 0 -1px 0 rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.45);
+}
+.cover__latin {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: .5em;
+  margin-inline-start: .5em;
+  color: rgba(201,150,44,.75);
+  margin-block-start: 8px;
+}
+
+.cover__rule {
+  width: 130px; height: 1px;
+  margin: 20px auto;
+  background: linear-gradient(90deg, transparent, rgba(201,150,44,.6), transparent);
+}
+
+.cover__sub {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.02rem;
+  color: rgba(239,227,200,.72);
+  max-width: 22ch;
+  line-height: 1.6;
+}
+
+.cover__actions {
+  margin-block-start: 30px;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 250px;
+}
+.cover__actions .btn--quiet { color: rgba(239,227,200,.8); border-color: rgba(201,150,44,.35); }
+
+/* ══════════════════════════════════════════════════════
+   מסך 2 — לאן טסים? (כרטיסי עלייה למטוס)
+   ══════════════════════════════════════════════════════ */
+.scr--modes { gap: 14px; }
+
+.pg-head { text-align: center; margin-block-end: 4px; }
+.pg-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.66rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.pg-head p {
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  color: var(--ink-soft);
+  margin-block-start: 3px;
+}
+
+.pass {
+  --p: var(--sea);
+  --pd: var(--sea-dark);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--r-md);
+  background: #FFFCF4;
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+  overflow: hidden;
+  text-align: start;
+  width: 100%;
+}
+.pass--race { --p: var(--stamp); --pd: var(--stamp-dark); }
+
+/* פס צבע בקצה + מספר טיסה אנכי */
+.pass__spine {
+  width: 34px;
+  flex: none;
+  background: var(--p);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.pass__spine .ic { width: 20px; height: 20px; }
+
+.pass__main { flex: 1; padding: 13px 15px; min-width: 0; }
+.pass__eyebrow {
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--ink-soft);
+  direction: ltr;
+  text-align: start;
+}
+.pass__title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-block: 2px 3px;
+}
+.pass__desc {
+  font-family: var(--font-serif);
+  font-size: .88rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* ספח נתלש עם השיא */
+.pass__stub {
+  flex: none;
+  width: 74px;
+  padding: 12px 8px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  text-align: center;
+  border-inline-start: 2px dashed var(--paper-edge);
+  background: rgba(234,221,196,.4);
+}
+.pass__stub .ic { width: 17px; height: 17px; color: var(--gold-dark); }
+.pass__stub b {
+  font-family: var(--font-display);
+  font-size: 1.34rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.pass__stub span { font-size: .6rem; color: var(--ink-soft); font-weight: 600; }
+
+/* חורי הניקוב על קו הקריעה */
+.pass::before, .pass::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 66px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  z-index: 2;
+}
+.pass::before { inset-block-start: -7px; }
+.pass::after  { inset-block-end: -7px; }
+
+.modes__foot { margin-block-start: auto; display: grid; gap: 10px; justify-items: center; }
+
+/* בורר הקושי */
+.seg {
+  display: flex;
+  gap: 0;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  background: rgba(255,253,247,.6);
+}
+.seg button {
+  flex: 1;
+  padding: 7px 4px;
+  border-radius: var(--r-pill);
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.seg-label {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-block-end: 6px;
+}
+
+/* ══════════════════════════════════════════════════════
+   מסך 3 — המשחק (דף בתוך הדרכון)
+   ══════════════════════════════════════════════════════ */
+.scr--game { gap: 14px; }
+
+.hud { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+
+.q-label {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* מסגרת התמונה עם ארבע פינות-מחזיק */
+.photo {
+  position: relative;
+  width: min(100%, 246px);
+  margin-inline: auto;
+  padding: 11px 11px 9px;
+  background: #FFFCF4;
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--drop-paper);
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(31,58,95,.2), inset 0 0 30px rgba(31,58,95,.12);
+}
+/* פינות המחזיק — משולשים בפינות התמונה */
+.photo__corner {
+  position: absolute;
+  width: 17px; height: 17px;
+  background: rgba(31,58,95,.15);
+  border: 1px solid rgba(31,58,95,.22);
+}
+.photo__corner--tr { inset-block-start: 11px; inset-inline-start: 11px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.photo__corner--tl { inset-block-start: 11px; inset-inline-end: 11px;   clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.photo__corner--br { inset-block-end: 33px;  inset-inline-start: 11px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.photo__corner--bl { inset-block-end: 33px;  inset-inline-end: 11px;   clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+
+/* פס MRZ — הקוד שנקרא במכונה בתחתית דף דרכון */
+.mrz {
+  direction: ltr;
+  margin-block-start: 8px;
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: .58rem;
+  letter-spacing: .12em;
+  color: rgba(31,58,95,.34);
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: start;
+}
+
+/* ── שדות האותיות ── */
+.answer { text-align: center; }
+.tiles {
+  --tw: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 9px 15px;
+}
+.word { display: flex; gap: 6px; }
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: var(--tw);
+  height: calc(var(--tw) * 1.2);
+  background: rgba(255,253,247,.55);
+  border: 1px dashed rgba(31,58,95,.22);
+  border-block-end: 3px solid rgba(31,58,95,.4);
+  border-radius: 3px 3px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--tw) * .58);
+  color: var(--ink);
+  line-height: 1;
+}
+.tile.is-filled {
+  background: #FFFCF4;
+  border-style: solid;
+  border-color: rgba(31,58,95,.2);
+  border-block-end-color: var(--ink);
+}
+.tile.is-cursor {
+  border-block-end-color: var(--gold-dark);
+  border-block-end-width: 4px;
+  background: rgba(201,150,44,.1);
+}
+.tile.is-cursor::after {
+  content: '';
+  width: 2px; height: 52%;
+  background: var(--gold-dark);
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+
+.tile.is-right {
+  border-style: solid;
+  border-color: var(--go);
+  border-block-end-color: var(--go-dark);
+  background: rgba(46,125,91,.09);
+  color: var(--go-dark);
+}
+.tile.is-wrong {
+  border-style: solid;
+  border-color: var(--stamp);
+  border-block-end-color: var(--stamp-dark);
+  background: rgba(192,57,43,.08);
+  color: var(--stamp-dark);
+}
+
+.answer__note {
+  margin-block-start: 9px;
+  font-family: var(--font-serif);
+  font-size: .84rem;
+  color: var(--ink-soft);
+}
+
+/* ── רמזים כמדבקות ויזה ── */
+.visas { display: grid; gap: 8px; }
+.visa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: var(--r-sm);
+  background: var(--sea);
+  color: #EAF7F7;
+  text-align: start;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 2px 0 var(--sea-dark), 0 6px 12px rgba(22,50,79,.16);
+  /* קצה מדבקה משונן */
+  -webkit-mask-image: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
+  mask-image: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
+}
+.visa .ic { width: 21px; height: 21px; opacity: .92; }
+.visa__t { flex: 1; font-size: .96rem; font-weight: 700; }
+.visa__lock { opacity: .65; }
+.visa__lock .ic { width: 16px; height: 16px; }
+
+.visa--open {
+  background: #FFFCF4;
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+}
+.visa--open .ic { color: var(--sea-dark); }
+.visa--open .visa__t { font-family: var(--font-serif); font-weight: 400; color: var(--ink-soft); font-size: .86rem; }
+.visa__val {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--sea-dark);
+}
+
+.visas__cost {
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+
+.game__foot { margin-block-start: auto; display: grid; gap: 9px; justify-items: center; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 4 — החותמת נוחתת
+   ══════════════════════════════════════════════════════ */
+.scr--win { gap: 12px; align-items: center; text-align: center; }
+
+.win__kicker {
+  font-family: var(--font-ui);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .28em;
+  color: var(--ink-soft);
+}
+
+.stamp-zone {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  /* מקום לחותמת שגולשת מתחת לפינת הדגל */
+  padding-block: 6px 46px;
+}
+
+/* הדגל מתחת לחותמת, מעט מסובב — כמו תמונה מודבקת בדף */
+.stamp-zone__flag {
+  width: 168px;
+  padding: 8px 8px 7px;
+  background: #FFFCF4;
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--drop-paper);
+  transform: rotate(-2.2deg);
+}
+.stamp-zone__flag img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(31,58,95,.18);
+}
+
+/* החותמת עצמה — גולשת על פינת הדגל אבל רובה על הנייר,
+   אחרת דיו אדום על כחול כהה בלתי קריא */
+.stamp {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 14px;
+  width: 128px; height: 128px;
+  color: var(--stamp);
+  opacity: .92;
+  mix-blend-mode: multiply;
+  animation: stamp-slam 3.4s cubic-bezier(.2, .9, .3, 1) infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes stamp-slam {
+  0%     { transform: scale(2.6) rotate(-24deg); opacity: 0; }
+  7%     { transform: scale(1) rotate(-9deg);    opacity: .88; }
+  10%    { transform: scale(1.05) rotate(-9deg); }
+  14%,
+  92%    { transform: scale(1) rotate(-9deg);    opacity: .88; }
+  100%   { transform: scale(1) rotate(-9deg);    opacity: .88; }
+}
+
+.win__name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.win__date {
+  font-family: ui-monospace, monospace;
+  direction: ltr;
+  font-size: .74rem;
+  letter-spacing: .16em;
+  color: var(--ink-soft);
+  margin-block-start: 2px;
+}
+
+.gain {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 20px;
+  border-radius: var(--r-pill);
+  background: rgba(46,125,91,.12);
+  border: 1px solid rgba(46,125,91,.3);
+  color: var(--go-dark);
+}
+.gain b { font-family: var(--font-display); font-size: 1.36rem; direction: ltr; }
+.gain span { font-size: .88rem; font-weight: 700; }
+
+/* טופס העובדות עם dotted leaders */
+.form {
+  width: 100%;
+  padding: 15px 17px 16px;
+  background: rgba(255,253,247,.72);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  text-align: start;
+  box-shadow: var(--drop-paper);
+}
+.form__title {
+  font-family: var(--font-ui);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: var(--ink-soft);
+  padding-block-end: 9px;
+  margin-block-end: 9px;
+  border-block-end: 1px solid var(--ink-faint);
+}
+.form__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 5px;
+}
+.form__row dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  flex: none;
+}
+.form__row dt .ic { width: 15px; height: 15px; }
+/* קו מנוקד שממלא את הרווח — סימן ההיכר של טופס מודפס */
+.form__row .lead {
+  flex: 1;
+  height: 1px;
+  border-block-end: 1px dotted rgba(31,58,95,.35);
+  transform: translateY(-3px);
+}
+.form__row dd {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: .98rem;
+  color: var(--ink);
+  flex: none;
+}
+
+.form__fun {
+  display: flex;
+  gap: 9px;
+  margin-block-start: 12px;
+  padding-block-start: 11px;
+  border-block-start: 1px solid var(--ink-faint);
+  font-family: var(--font-serif);
+  font-size: .87rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.form__fun .ic { width: 17px; height: 17px; color: var(--gold-dark); flex: none; margin-block-start: 3px; }
+
+.win__foot { margin-block-start: auto; width: 100%; display: grid; gap: 9px; justify-items: center; padding-block-start: 12px; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 5 — סיכום המרוץ (ספח כרטיס)
+   ══════════════════════════════════════════════════════ */
+.scr--result { gap: 16px; align-items: center; justify-content: center; text-align: center; }
+
+.stub {
+  width: 100%;
+  background: #FFFCF4;
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  box-shadow: var(--drop-paper);
+  overflow: hidden;
+}
+.stub__top {
+  background: var(--stamp);
+  color: #FFF1EE;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.stub__top span { direction: ltr; }
+
+.stub__big { padding: 22px 16px 6px; }
+.stub__num {
+  font-family: var(--font-display);
+  font-size: 4.4rem;
+  line-height: .95;
+  color: var(--ink);
+  direction: ltr;
+}
+.stub__cap {
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  color: var(--ink-soft);
+  margin-block-start: 4px;
+}
+
+/* קו קריעה מנוקב לרוחב הספח */
+.stub__tear {
+  position: relative;
+  height: 20px;
+  margin-block: 12px 4px;
+}
+.stub__tear::before {
+  content: '';
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-start: 50%;
+  border-block-start: 2px dashed var(--paper-edge);
+}
+.stub__tear::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: -10px;
+  height: 20px;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle at 10px 50%, var(--paper) 9px, transparent 9.5px) left / 50% 100% no-repeat,
+    radial-gradient(circle at calc(100% - 10px) 50%, var(--paper) 9px, transparent 9.5px) right / 50% 100% no-repeat;
+}
+
+.stub__rows { padding: 4px 18px 18px; display: grid; gap: 7px; }
+.stub__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: .9rem;
+}
+.stub__row .k { display: flex; align-items: center; gap: 6px; color: var(--ink-soft); font-weight: 600; flex: none; }
+.stub__row .k .ic { width: 15px; height: 15px; }
+.stub__row .lead { flex: 1; height: 1px; border-block-end: 1px dotted rgba(31,58,95,.35); transform: translateY(-3px); }
+.stub__row .v { font-family: var(--font-display); color: var(--ink); direction: ltr; flex: none; }
+
+.record {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: var(--r-pill);
+  background: rgba(201,150,44,.14);
+  border: 1px dashed var(--gold-dark);
+  color: var(--gold-dark);
+  font-weight: 700;
+  font-size: .92rem;
+}
+.record .ic { width: 17px; height: 17px; }
+
+.result__foot { margin-block-start: auto; width: 100%; display: grid; gap: 9px; justify-items: center; }
+
+/* ══════════════════════════════════════════════════════
+   מסך 6 — הדרכון (רשת האספנות)
+   ══════════════════════════════════════════════════════ */
+.scr--book { gap: 13px; }
+
+.book__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--ink-faint);
+}
+.book__head .ic { width: 30px; height: 30px; color: var(--gold-dark); flex: none; }
+.book__count {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.book__count small { font-family: var(--font-ui); font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+
+.meter {
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: rgba(31,58,95,.12);
+  overflow: hidden;
+  margin-block-start: 5px;
+}
+.meter i { display: block; height: 100%; background: var(--gold); border-radius: inherit; }
+
+.book__scroll { flex: 1; overflow: hidden; display: grid; gap: 13px; align-content: start; }
+
+.cont__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 7px;
+}
+.cont__name {
+  font-family: var(--font-display);
+  font-size: .98rem;
+  color: var(--ink);
+  flex: none;
+}
+.cont__line { flex: 1; height: 1px; border-block-end: 1px dotted rgba(31,58,95,.3); }
+.cont__n { font-size: .76rem; font-weight: 700; color: var(--ink-soft); direction: ltr; flex: none; }
+
+.book__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.slot {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(31,58,95,.055);
+  border: 1px dashed rgba(31,58,95,.28);
+  display: grid;
+  place-items: center;
+}
+.slot__q { font-family: var(--font-display); color: rgba(31,58,95,.24); font-size: 1rem; }
+
+.slot--got { border: 1px solid rgba(31,58,95,.22); background: #FFFCF4; }
+.slot--got img { width: 100%; height: 100%; object-fit: cover; }
+/* חותמת עגולה חצי-שקופה מעל הדגל שנאסף */
+.slot--got::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border: 2px solid var(--stamp);
+  border-radius: 50%;
+  opacity: .5;
+  mix-blend-mode: multiply;
+  transform: rotate(-11deg);
+  box-shadow: inset 0 0 0 1.5px var(--stamp);
+}
+
+.book__foot { padding-block-start: 4px; display: grid; justify-items: center; }
+
+/* ══════════════════════════════════════════════════════
+   השוואה ישן/חדש — שכפול השפה הישנה למסך הימני
+   ══════════════════════════════════════════════════════ */
+.phone__body--old { background: linear-gradient(180deg, #4EC5F1 0%, #7DE2FC 55%, #BFF1FF 100%); }
+.scr--old {
+  font-family: 'Fredoka', 'Varela Round', 'Arial Hebrew', system-ui, sans-serif;
+  color: #1B3A4B;
+  gap: 16px;
+  padding: 18px 18px 24px;
+}
+.old-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  font-weight: 600; font-size: 1.02rem;
+  box-shadow: 0 4px 0 rgba(27,79,114,.13);
+}
+.old-prompt {
+  text-align: center; font-size: 1.12rem; font-weight: 500; color: #fff;
+  text-shadow: 0 2px 0 rgba(27,79,114,.34);
+}
+.old-card {
+  width: min(100%, 246px); margin-inline: auto; padding: 12px;
+  background: #fff; border-radius: 28px;
+  box-shadow: 0 6px 0 rgba(27,79,114,.14), 0 10px 24px rgba(27,58,75,.18);
+}
+.old-card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 14px; border: 3px solid rgba(27,79,114,.14); }
+.old-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+.old-tile {
+  display: grid; place-items: center;
+  width: 38px; height: 47px;
+  background: #fff; border: 3px solid rgba(27,79,114,.22); border-radius: 14px;
+  box-shadow: 0 4px 0 rgba(27,79,114,.14);
+  font-size: 24px; font-weight: 600;
+}
+.old-tile.f { border-color: #2FA8DC; }
+.old-hint {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 18px; height: 60px; border-radius: 20px;
+  background: #FF8A3D; color: #fff;
+  box-shadow: 0 6px 0 #C9601E, 0 10px 24px rgba(27,58,75,.18);
+}
+.old-hint b { flex: 1; font-size: 1.05rem; font-weight: 600; text-shadow: 0 2px 0 rgba(0,0,0,.14); }
+.old-hint i { font-style: normal; font-size: 1.6rem; }
+.old-btn {
+  width: 100%; padding: 15px 28px; border-radius: 999px;
+  background: #4CD964; color: #fff; font-size: 1.15rem; font-weight: 600;
+  text-shadow: 0 2px 0 rgba(0,0,0,.16);
+  box-shadow: 0 6px 0 #2FA548, 0 10px 24px rgba(27,58,75,.18);
+  text-align: center;
+}
+.old-note { text-align: center; font-size: .95rem; color: #fff; opacity: .9; text-shadow: 0 1px 0 rgba(27,79,114,.3); }
+.old-foot { margin-block-start: auto; display: grid; gap: 10px; }
+
+/* ── הערות ── */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.note {
+  background: #2A323C;
+  border: 1px solid #39434F;
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.note h3 { font-size: .98rem; color: #fff; margin-block-end: 7px; }
+.note p  { font-size: .89rem; color: #A6B1BE; line-height: 1.6; }
+.note code { font-family: ui-monospace, monospace; font-size: .85em; background: #333C48; padding: 1px 5px; border-radius: 4px; direction: ltr; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ ספריית האייקונים (SVG sprite) ═══════════
+     כל אייקון הוא symbol; שימוש: <svg class="ic"><use href="#i-star"/></svg>
+     stroke: currentColor — האייקון יורש את צבע ההורה.
+     ══════════════════════════════════════════════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.4 3.2-1.6 4.3-3 6-1.6 1.9-2 3.4-2 5a5 5 0 0 0 10 0c0-2-.7-3.2-1.6-4.3.2 1.4-.5 2.3-1.3 2.5.6-2.8-1.1-6.4-2.1-9.2z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.6"/><path d="M12 9.6v4l2.4 1.7M9.4 2.9h5.2M12 2.9v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.3 2.4 3.4 5.4 3.4 8.6s-1.1 6.2-3.4 8.6c-2.3-2.4-3.4-5.4-3.4-8.6S9.7 5.8 12 3.4z"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3.4 9.6L12 4l8.6 5.6M5.6 9.6v8.8M10 9.6v8.8M14 9.6v8.8M18.4 9.6v8.8M3 19.6h18"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.3" r="3.3"/><path d="M3.2 19.4c0-3.2 2.6-5.2 5.8-5.2s5.8 2 5.8 5.2"/><path d="M16 5.4a3.3 3.3 0 0 1 0 6M17.4 14.6c2 .7 3.4 2.4 3.4 4.8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.4 3.6h9.2v5.2a4.6 4.6 0 0 1-9.2 0z"/><path d="M7.4 5.2H4.6v1.6a3 3 0 0 0 2.8 3M16.6 5.2h2.8v1.6a3 3 0 0 1-2.8 3M12 13.4v4M8.6 20.4h6.8l-.8-3H9.4z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="10" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.4 17.6a6.2 6.2 0 1 1 5.2 0M9.6 20.4h4.8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.6 10.6L12 3.8l8.4 6.8v9a1 1 0 0 1-1 1h-4.2v-6H8.8v6H4.6a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6v4.8h-4.8"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M17.4 5.4v13.2M15 12L5.6 5.6v12.8z"/></symbol>
+    <symbol id="i-passport" viewBox="0 0 24 24"><rect x="4.4" y="2.8" width="15.2" height="18.4" rx="2.2"/><circle cx="12" cy="9.6" r="3.2"/><path d="M8.6 16.4h6.8"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-1.8 5-5 1.8 1.8-5z"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.4 3.4a1.6 1.6 0 0 1 3.2 0v5.4l7.4 4.2v2.4l-7.4-2.2v4l2.6 2v1.6L12 19.6l-4.2 1.2v-1.6l2.6-2v-4l-7.4 2.2v-2.4l7.4-4.2z"/></symbol>
+    <symbol id="i-zen" viewBox="0 0 24 24"><circle cx="12" cy="5.4" r="2.4"/><path d="M12 9.4v6M6.6 11.4L12 13l5.4-1.6M8.4 20.6L12 15.4l3.6 5.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="doc-head">
+    <h1>Seek Flags — דרכון של מגלה ארצות</h1>
+    <p>מוקאפ ויזואלי בלבד · ללא JavaScript · אף קובץ קיים במשחק לא נגע</p>
+    <div class="warn">זהו קובץ תצוגה. המשחק ב-index.html ממשיך לעבוד בדיוק כמו קודם.</div>
+  </header>
+
+  <!-- ═══════ 1 · פלטה ═══════ -->
+  <section class="sec">
+    <h2><span class="num">1</span>הפלטה</h2>
+    <p class="lede">
+      עוזבים את התכלת-ירוק-כתום הקרטוני. הנייבי הוא צבע כריכת דרכון, הקרם הוא נייר של אטלס ישן,
+      האדום הוא דיו של חותמת גומי. הזהב שמור לפעולה הראשית בלבד — לכן הוא מושך את העין.
+      השמות סמנטיים (<code>--stamp</code>, <code>--go</code>) ולא צבעוניים (<code>--grass</code>), כדי שאפשר יהיה לכוונן את הגוונים בלי לשנות שמות.
+    </p>
+    <div class="panel">
+      <div class="swatches">
+        <div class="sw"><div class="sw__chip" style="background:#F4EBD9"></div><div class="sw__meta"><div class="sw__name">נייר</div><div class="sw__hex">--paper · #F4EBD9</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#EADDC4"></div><div class="sw__meta"><div class="sw__name">נייר כהה</div><div class="sw__hex">--paper-2 · #EADDC4</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#1F3A5F"></div><div class="sw__meta"><div class="sw__name">דיו</div><div class="sw__hex">--ink · #1F3A5F</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#16324F"></div><div class="sw__meta"><div class="sw__name">כריכה</div><div class="sw__hex">--cover · #16324F</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#C9962C"></div><div class="sw__meta"><div class="sw__name">זהב · פעולה</div><div class="sw__hex">--gold · #C9962C</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#C0392B"></div><div class="sw__meta"><div class="sw__name">חותמת · מרוץ</div><div class="sw__hex">--stamp · #C0392B</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#2E7D5B"></div><div class="sw__meta"><div class="sw__name">אישור · נכון</div><div class="sw__hex">--go · #2E7D5B</div></div></div>
+        <div class="sw"><div class="sw__chip" style="background:#2F7F86"></div><div class="sw__meta"><div class="sw__name">ויזה · רמזים</div><div class="sw__hex">--sea · #2F7F86</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · טיפוגרפיה ═══════ -->
+  <section class="sec">
+    <h2><span class="num">2</span>הטיפוגרפיה — התיקון הכי חשוב</h2>
+    <p class="lede">
+      השורה האחרונה למטה היא הבעיה: היום כל טקסט עברי במשחק נופל ל-Varela Round, שיש לה
+      <b>משקל 400 בלבד</b> — אז כל <code>font-weight: 700</code> בקוד מזויף ע"י הדפדפן. השווה את החדות
+      של השורה השנייה לזו של האחרונה. זו הסיבה הבודדת הגדולה ביותר לכך שהמשחק נראה גנרי.
+    </p>
+    <div class="panel">
+      <div class="type-row">
+        <div class="type-row__label"><b>Suez One</b>Display · לוגו, מספרים גדולים, כותרות</div>
+        <div class="t-display">מצא את הדגל · 65 חותמות</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Frank Ruhl Libre 900</b>סריף מודפס · שמות מדינות</div>
+        <div class="t-serif-9">צרפת · ניו זילנד · איחוד האמירויות</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Frank Ruhl Libre 400</b>עובדות וטקסט רץ</div>
+        <div class="t-serif-4">מגדל אייפל גדל בכ-15 סנטימטרים בקיץ, כי המתכת מתרחבת בחום.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Assistant 700</b>UI · כפתורים ותוויות</div>
+        <div class="t-ui-7">בדוק תשובה · מרוץ נגד הזמן · דלג</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label"><b>Assistant 400</b>גוף הטקסט</div>
+        <div class="t-ui-4">בלי לחץ — ולומדים על כל מדינה בדרך.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__label" style="color:#C0392B"><b style="color:#E27B70">Varela Round 700</b>מה שיש היום — בולד מזויף</div>
+        <div class="t-old">בדוק תשובה · מרוץ נגד הזמן · דלג</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · אייקונים ═══════ -->
+  <section class="sec">
+    <h2><span class="num">3</span>סט האייקונים</h2>
+    <p class="lede">
+      18 אייקוני SVG בקו אחיד (<code>stroke-width: 2</code>, <code>currentColor</code>) שמחליפים את כל האמוג'י.
+      מתחת לכל אייקון — האמוג'י שהוא מחליף. אלה יושבים כ-<code>&lt;symbol&gt;</code> אחד ב-HTML ונקראים עם <code>&lt;use&gt;</code>.
+    </p>
+    <div class="panel">
+      <div class="icon-grid">
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-star"/></svg><span class="was">⭐</span><span>ניקוד</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-flame"/></svg><span class="was">🔥</span><span>רצף</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-target"/></svg><span class="was">🎯</span><span>סבב</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-check"/></svg><span class="was">✅</span><span>נכון</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-timer"/></svg><span class="was">⏱️</span><span>זמן</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-globe"/></svg><span class="was">🌍</span><span>יבשת</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-landmark"/></svg><span class="was">🏛️</span><span>בירה</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-people"/></svg><span class="was">👥</span><span>אוכלוסייה</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-trophy"/></svg><span class="was">🏆</span><span>שיא</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-lock"/></svg><span class="was">🔒</span><span>נעול</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-bulb"/></svg><span class="was">💡</span><span>עובדה</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-home"/></svg><span class="was">🏠</span><span>בית</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-replay"/></svg><span class="was">🔁</span><span>שוב</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-skip"/></svg><span class="was">⏭</span><span>דלג</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill"><use href="#i-plane"/></svg><span class="was">✈️</span><span>מרוץ</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-zen"/></svg><span class="was">🧘</span><span>רגוע</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-passport"/></svg><span class="was">📕</span><span>דרכון</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-compass"/></svg><span class="was">🧭</span><span>מסע</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · המסכים ═══════ -->
+  <section class="sec">
+    <h2><span class="num">4</span>ששת המסכים</h2>
+    <p class="lede">
+      תוכן אמיתי מתוך <code>js/data.js</code> — צרפת, פריז, 68 מיליון, והעובדה על מגדל אייפל.
+      הדגלים נטענים מ-flagcdn, אז נדרש אינטרנט. אנימציית החותמת רצה בלולאה כדי שתראה אותה.
+    </p>
+
+    <div class="phones">
+
+      <!-- ───── מסך 1: כריכת הדרכון ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>1 · כריכת הדרכון</b><span>מסך פתיחה</span></div>
+        <div class="phone__body">
+          <div class="cover-bg"></div>
+          <div class="scr scr--cover">
+            <div class="cover__kicker">דרכון בינלאומי</div>
+
+            <svg class="cover__emblem" viewBox="0 0 240 240" aria-hidden="true">
+              <!-- גלובוס בקווי זהב, בלי מילויים צבעוניים -->
+              <circle cx="120" cy="120" r="96" fill="none" stroke="currentColor" stroke-width="4" opacity=".9"/>
+              <circle cx="120" cy="120" r="86" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+              <g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5">
+                <line x1="24" y1="120" x2="216" y2="120"/>
+                <path d="M40 78h160M40 162h160"/>
+                <ellipse cx="120" cy="120" rx="34" ry="96"/>
+                <ellipse cx="120" cy="120" rx="66" ry="96"/>
+              </g>
+              <g clip-path="url(#ball)" fill="currentColor" opacity=".8">
+                <clipPath id="ball"><circle cx="120" cy="120" r="96"/></clipPath>
+                <path d="M32 64c18-7 38-4 48 5s9 20 1 25-8 15-17 17-16-6-22-11-18-10-20-20 5-14 10-16Z"/>
+                <path d="M62 116c11-5 22 3 24 13s-2 24-9 34-9 22-18 20-8-15-8-27-2-15-2-24 5-13 13-16Z"/>
+                <path d="M126 44c23-6 47-2 56 9s6 23-4 29-25 6-39 4-23-2-28-10-8-25 15-32Z"/>
+                <path d="M124 104c15-7 32-2 36 9s-2 21-7 31-6 26-17 27-14-11-16-23-6-19-3-29 2-13 7-15Z"/>
+                <path d="M168 156c13-4 25 0 27 9s-4 17-15 19-20-2-22-10 2-15 10-18Z"/>
+              </g>
+              <!-- דגלון הפסגה -->
+              <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+                <path d="M120 24V4"/>
+                <path d="M122 8h34l-9 10 9 10h-34Z" fill="currentColor" opacity=".9"/>
+              </g>
+            </svg>
+
+            <div class="cover__title">מצא את הדגל</div>
+            <div class="cover__latin">SEEK FLAGS</div>
+            <div class="cover__rule"></div>
+            <p class="cover__sub">65 מדינות מחכות לחותמת שלך</p>
+
+            <div class="cover__actions">
+              <button class="btn btn--wide">פתח את הדרכון</button>
+              <button class="btn btn--quiet btn--wide"><svg class="ic"><use href="#i-passport"/></svg> הדרכון שלי</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 2: לאן טסים ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>2 · לאן טסים?</b><span>בחירת מצב + קושי</span></div>
+        <div class="phone__body">
+          <div class="paper-bg"></div>
+          <div class="scr scr--modes">
+            <div class="pg-head">
+              <h2>לאן טסים היום?</h2>
+              <p>בוחרים כרטיס — ויוצאים לדרך</p>
+            </div>
+
+            <div class="pass perf">
+              <div class="pass__spine"><svg class="ic"><use href="#i-zen"/></svg></div>
+              <div class="pass__main">
+                <div class="pass__eyebrow">BOARDING PASS · SF 001</div>
+                <div class="pass__title">לוקח את הזמן</div>
+                <div class="pass__desc">בלי לחץ — ולומדים על כל מדינה</div>
+              </div>
+              <div class="pass__stub">
+                <svg class="ic"><use href="#i-trophy"/></svg>
+                <b>1,240</b>
+                <span>השיא שלך</span>
+              </div>
+            </div>
+
+            <div class="pass pass--race">
+              <div class="pass__spine"><svg class="ic ic--fill"><use href="#i-plane"/></svg></div>
+              <div class="pass__main">
+                <div class="pass__eyebrow">BOARDING PASS · SF 060</div>
+                <div class="pass__title">מרוץ נגד הזמן</div>
+                <div class="pass__desc">60 שניות — כמה מדינות תספיקו?</div>
+              </div>
+              <div class="pass__stub">
+                <svg class="ic"><use href="#i-trophy"/></svg>
+                <b>9</b>
+                <span>השיא שלך</span>
+              </div>
+            </div>
+
+            <div class="pass">
+              <div class="pass__spine" style="background:var(--gold)"><svg class="ic"><use href="#i-compass"/></svg></div>
+              <div class="pass__main">
+                <div class="pass__eyebrow">BOARDING PASS · SF 006</div>
+                <div class="pass__title">מסע ביבשת</div>
+                <div class="pass__desc">כל מדינות אירופה — עד שמסיימים</div>
+              </div>
+              <div class="pass__stub">
+                <svg class="ic"><use href="#i-globe"/></svg>
+                <b>4/6</b>
+                <span>יבשות</span>
+              </div>
+            </div>
+
+            <div class="modes__foot">
+              <div style="width:100%">
+                <div class="seg-label">רמת קושי</div>
+                <div class="seg">
+                  <button aria-pressed="false">קל</button>
+                  <button aria-pressed="true">בינוני</button>
+                  <button aria-pressed="false">מאתגר</button>
+                  <button aria-pressed="false">הכול</button>
+                </div>
+              </div>
+              <button class="btn btn--quiet">חזרה</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 3: המשחק ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>3 · המשחק</b><span>דף בתוך הדרכון</span></div>
+        <div class="phone__body">
+          <div class="paper-bg"></div>
+          <div class="scr scr--game">
+            <div class="hud">
+              <span class="chip"><svg class="ic ic--fill"><use href="#i-star"/></svg><b>340</b></span>
+              <span class="chip chip--hot"><svg class="ic ic--fill"><use href="#i-flame"/></svg><b>5</b></span>
+              <span class="chip"><svg class="ic"><use href="#i-target"/></svg><b>7</b></span>
+            </div>
+
+            <p class="q-label">איזו מדינה מסתתרת כאן?</p>
+
+            <div class="photo">
+              <img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת">
+              <span class="photo__corner photo__corner--tr"></span>
+              <span class="photo__corner photo__corner--tl"></span>
+              <span class="photo__corner photo__corner--br"></span>
+              <span class="photo__corner photo__corner--bl"></span>
+              <div class="mrz">P&lt;SFGSEEK&lt;&lt;FLAGS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            </div>
+
+            <div class="answer">
+              <div class="tiles">
+                <span class="word">
+                  <span class="tile is-filled">צ</span>
+                  <span class="tile is-filled">ר</span>
+                  <span class="tile is-cursor"></span>
+                  <span class="tile"></span>
+                </span>
+              </div>
+              <p class="answer__note">גע בשדות והתחל להקליד</p>
+            </div>
+
+            <p class="visas__cost">כל ויזה עולה 25 נקודות</p>
+            <div class="visas">
+              <button class="visa visa--open">
+                <svg class="ic"><use href="#i-globe"/></svg>
+                <span class="visa__t">יבשת</span>
+                <span class="visa__val">אירופה</span>
+              </button>
+              <button class="visa">
+                <svg class="ic"><use href="#i-landmark"/></svg>
+                <span class="visa__t">מהי עיר הבירה?</span>
+                <span class="visa__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+              </button>
+              <button class="visa">
+                <svg class="ic"><use href="#i-people"/></svg>
+                <span class="visa__t">כמה אנשים גרים שם?</span>
+                <span class="visa__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+              </button>
+            </div>
+
+            <div class="game__foot">
+              <button class="btn btn--go btn--wide"><svg class="ic"><use href="#i-check"/></svg> בדוק תשובה</button>
+              <button class="btn btn--quiet"><svg class="ic ic--fill"><use href="#i-skip"/></svg> דלג</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 4: החותמת ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>4 · החותמת נוחתת</b><span>מסך הצלחה — הרגע המרכזי</span></div>
+        <div class="phone__body">
+          <div class="paper-bg"></div>
+          <div class="scr scr--win">
+            <div class="win__kicker">חותמת חדשה בדרכון</div>
+
+            <div class="stamp-zone">
+              <div class="stamp-zone__flag">
+                <img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת">
+              </div>
+
+              <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <path id="arc-top" d="M60 60 m0,-44 a44,44 0 1,1 -0.1,0" fill="none"/>
+                  <path id="arc-bot" d="M60 60 m0,42 a42,42 0 1,0 0.1,0" fill="none"/>
+                </defs>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="3.2"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <text font-family="Assistant, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4" fill="currentColor">
+                  <textPath href="#arc-top" startOffset="50%" text-anchor="middle">SEEK FLAGS</textPath>
+                </text>
+                <text font-family="Assistant, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="currentColor">
+                  <textPath href="#arc-bot" startOffset="50%" text-anchor="middle">EUROPE</textPath>
+                </text>
+                <path d="M28 52h64M28 70h64" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+                <text x="60" y="58" text-anchor="middle" font-family="'Frank Ruhl Libre', serif" font-size="17" font-weight="900" fill="currentColor" direction="rtl">צרפת</text>
+                <!-- direction=ltr: בלי זה ה-bidi הופך את התאריך ל-26·08·08 -->
+                <text x="60" y="79" text-anchor="middle" direction="ltr" font-family="Assistant, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" fill="currentColor">08 AUG 2026</text>
+              </svg>
+            </div>
+
+            <div>
+              <h2 class="win__name">צרפת</h2>
+              <div class="win__date">RÉPUBLIQUE FRANÇAISE</div>
+            </div>
+
+            <div class="gain"><b>+100</b><span>נקודות</span></div>
+
+            <div class="form">
+              <div class="form__title">רישום בתעודה</div>
+              <dl>
+                <div class="form__row">
+                  <dt><svg class="ic"><use href="#i-globe"/></svg> יבשת</dt>
+                  <span class="lead"></span>
+                  <dd>אירופה</dd>
+                </div>
+                <div class="form__row">
+                  <dt><svg class="ic"><use href="#i-landmark"/></svg> בירה</dt>
+                  <span class="lead"></span>
+                  <dd>פריז</dd>
+                </div>
+                <div class="form__row">
+                  <dt><svg class="ic"><use href="#i-people"/></svg> אוכלוסייה</dt>
+                  <span class="lead"></span>
+                  <dd>68 מיליון</dd>
+                </div>
+              </dl>
+              <p class="form__fun">
+                <svg class="ic"><use href="#i-bulb"/></svg>
+                מגדל אייפל גדל בכ-15 סנטימטרים בקיץ, כי המתכת מתרחבת בחום.
+              </p>
+            </div>
+
+            <div class="win__foot">
+              <button class="btn btn--go btn--wide">למדינה הבאה</button>
+              <button class="btn btn--quiet"><svg class="ic"><use href="#i-home"/></svg> בחירת משחק</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 5: סיכום המרוץ ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>5 · סיכום המרוץ</b><span>ספח כרטיס הטיסה</span></div>
+        <div class="phone__body">
+          <div class="paper-bg"></div>
+          <div class="scr scr--result">
+            <div class="stub">
+              <div class="stub__top">
+                <span>SF 060 · FINAL</span>
+                <span>60 SEC</span>
+              </div>
+
+              <div class="stub__big">
+                <div class="stub__num">11</div>
+                <div class="stub__cap">מדינות ניחשתם נכון</div>
+              </div>
+
+              <div class="stub__tear"></div>
+
+              <div class="stub__rows">
+                <div class="stub__row">
+                  <span class="k"><svg class="ic ic--fill"><use href="#i-star"/></svg> ניקוד</span>
+                  <span class="lead"></span>
+                  <span class="v">960</span>
+                </div>
+                <div class="stub__row">
+                  <span class="k"><svg class="ic"><use href="#i-trophy"/></svg> השיא שלך</span>
+                  <span class="lead"></span>
+                  <span class="v">11</span>
+                </div>
+                <div class="stub__row">
+                  <span class="k"><svg class="ic"><use href="#i-passport"/></svg> חותמות חדשות</span>
+                  <span class="lead"></span>
+                  <span class="v">3</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="record"><svg class="ic"><use href="#i-trophy"/></svg> שיא חדש!</div>
+
+            <div class="result__foot">
+              <button class="btn btn--wide"><svg class="ic"><use href="#i-replay"/></svg> עוד סיבוב</button>
+              <button class="btn btn--quiet"><svg class="ic"><use href="#i-home"/></svg> בחירת משחק</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── מסך 6: הדרכון ───── -->
+      <div class="phone">
+        <div class="phone__cap"><b>6 · הדרכון שלי</b><span>מסך חדש — האספנות</span></div>
+        <div class="phone__body">
+          <div class="paper-bg"></div>
+          <div class="scr scr--book">
+            <div class="book__head">
+              <svg class="ic"><use href="#i-passport"/></svg>
+              <div style="flex:1">
+                <div class="book__count">24 <small>מתוך 65 חותמות</small></div>
+                <div class="meter"><i style="width:37%"></i></div>
+              </div>
+            </div>
+
+            <div class="book__scroll">
+              <div>
+                <div class="cont__bar">
+                  <span class="cont__name">אירופה</span>
+                  <span class="cont__line"></span>
+                  <span class="cont__n">11 / 24</span>
+                </div>
+                <div class="book__grid">
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/fr.png" alt=""></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/it.png" alt=""></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/es.png" alt=""></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/de.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/gr.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/nl.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/ch.png" alt=""></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="cont__bar">
+                  <span class="cont__name">אסיה</span>
+                  <span class="cont__line"></span>
+                  <span class="cont__n">6 / 17</span>
+                </div>
+                <div class="book__grid">
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/il.png" alt=""></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/jp.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/in.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/th.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/sg.png" alt=""></span>
+                  <span class="slot"><span class="slot__q">?</span></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="cont__bar">
+                  <span class="cont__name">אוקיאניה</span>
+                  <span class="cont__line"></span>
+                  <span class="cont__n">3 / 3</span>
+                </div>
+                <div class="book__grid">
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/au.png" alt=""></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/nz.png" alt=""></span>
+                  <span class="slot slot--got"><img src="https://flagcdn.com/w80/fj.png" alt=""></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="book__foot">
+              <button class="btn btn--quiet"><svg class="ic"><use href="#i-home"/></svg> חזרה</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · השוואה ═══════ -->
+  <section class="sec">
+    <h2><span class="num">5</span>ישן מול חדש — אותו מסך בדיוק</h2>
+    <p class="lede">
+      אותו רגע במשחק, אותה מדינה, אותן ארבע אותיות. מימין מה שיש היום, משמאל ההצעה.
+    </p>
+
+    <div class="phones">
+      <div class="phone">
+        <div class="phone__cap"><b>היום</b><span>index.html הנוכחי</span></div>
+        <div class="phone__body phone__body--old">
+          <div class="scr scr--old">
+            <div class="hud" style="gap:8px">
+              <span class="old-chip">⭐ 340</span>
+              <span class="old-chip">🔥 5</span>
+              <span class="old-chip">🎯 7</span>
+            </div>
+            <p class="old-prompt">איזו מדינה מסתתרת כאן?</p>
+            <div class="old-card"><img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת"></div>
+            <div class="old-tiles">
+              <span class="old-tile f">צ</span>
+              <span class="old-tile f">ר</span>
+              <span class="old-tile" style="border-color:#FF8A3D"></span>
+              <span class="old-tile"></span>
+            </div>
+            <p class="old-note">👆 גע במלבנים והתחל להקליד</p>
+            <div class="old-hint"><i>🌍</i><b>באיזו יבשת?</b><i>🔒</i></div>
+            <div class="old-hint"><i>🏛️</i><b>מהי עיר הבירה?</b><i>🔒</i></div>
+            <div class="old-foot">
+              <div class="old-btn">בדוק תשובה ✓</div>
+              <p class="old-note">דלג ⏭</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone__cap"><b>ההצעה</b><span>דרכון של מגלה ארצות</span></div>
+        <div class="phone__body">
+          <div class="paper-bg"></div>
+          <div class="scr scr--game">
+            <div class="hud">
+              <span class="chip"><svg class="ic ic--fill"><use href="#i-star"/></svg><b>340</b></span>
+              <span class="chip chip--hot"><svg class="ic ic--fill"><use href="#i-flame"/></svg><b>5</b></span>
+              <span class="chip"><svg class="ic"><use href="#i-target"/></svg><b>7</b></span>
+            </div>
+            <p class="q-label">איזו מדינה מסתתרת כאן?</p>
+            <div class="photo">
+              <img src="https://flagcdn.com/w320/fr.png" alt="דגל צרפת">
+              <span class="photo__corner photo__corner--tr"></span>
+              <span class="photo__corner photo__corner--tl"></span>
+              <span class="photo__corner photo__corner--br"></span>
+              <span class="photo__corner photo__corner--bl"></span>
+              <div class="mrz">P&lt;SFGSEEK&lt;&lt;FLAGS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            </div>
+            <div class="answer">
+              <div class="tiles">
+                <span class="word">
+                  <span class="tile is-filled">צ</span>
+                  <span class="tile is-filled">ר</span>
+                  <span class="tile is-cursor"></span>
+                  <span class="tile"></span>
+                </span>
+              </div>
+              <p class="answer__note">גע בשדות והתחל להקליד</p>
+            </div>
+            <p class="visas__cost">כל ויזה עולה 25 נקודות</p>
+            <div class="visas">
+              <button class="visa">
+                <svg class="ic"><use href="#i-globe"/></svg>
+                <span class="visa__t">באיזו יבשת?</span>
+                <span class="visa__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+              </button>
+              <button class="visa">
+                <svg class="ic"><use href="#i-landmark"/></svg>
+                <span class="visa__t">מהי עיר הבירה?</span>
+                <span class="visa__lock"><svg class="ic"><use href="#i-lock"/></svg></span>
+              </button>
+            </div>
+            <div class="game__foot">
+              <button class="btn btn--go btn--wide"><svg class="ic"><use href="#i-check"/></svg> בדוק תשובה</button>
+              <button class="btn btn--quiet"><svg class="ic ic--fill"><use href="#i-skip"/></svg> דלג</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · מצבי השדות ═══════ -->
+  <section class="sec">
+    <h2><span class="num">6</span>מצבי שדות האותיות</h2>
+    <p class="lede">
+      השדות הופכים משדות טופס מודפס במקום מלבנים לבנים מרחפים. שמות ארוכים נבדקו —
+      <b>איחוד האמירויות</b> הוא הארוך ביותר בדאטה (15 תווים).
+    </p>
+    <div class="panel">
+      <div style="display:grid; gap:22px; background:var(--paper); border-radius:12px; padding:26px 20px; position:relative">
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:38px">
+            <span class="word"><span class="tile is-filled">צ</span><span class="tile is-filled">ר</span><span class="tile is-cursor"></span><span class="tile"></span></span>
+          </div>
+          <p class="answer__note">בהקלדה — הסמן מהבהב</p>
+        </div>
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:38px">
+            <span class="word"><span class="tile is-right">צ</span><span class="tile is-right">ר</span><span class="tile is-right">פ</span><span class="tile is-right">ת</span></span>
+          </div>
+          <p class="answer__note" style="color:var(--go-dark); font-weight:700">נכון</p>
+        </div>
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:38px">
+            <span class="word"><span class="tile is-wrong">צ</span><span class="tile is-wrong">ר</span><span class="tile is-wrong">פ</span><span class="tile is-wrong">ה</span></span>
+          </div>
+          <p class="answer__note" style="color:var(--stamp-dark); font-weight:700">לא מדויק — ננסה שוב</p>
+        </div>
+        <div style="text-align:center">
+          <div class="tiles" style="--tw:26px">
+            <span class="word"><span class="tile is-filled">א</span><span class="tile is-filled">י</span><span class="tile is-filled">ח</span><span class="tile is-filled">ו</span><span class="tile is-filled">ד</span></span>
+            <span class="word"><span class="tile is-filled">ה</span><span class="tile is-filled">א</span><span class="tile is-filled">מ</span><span class="tile is-filled">י</span><span class="tile is-filled">ר</span><span class="tile is-filled">ו</span><span class="tile is-filled">י</span><span class="tile is-filled">ו</span><span class="tile is-filled">ת</span></span>
+          </div>
+          <p class="answer__note">השם הארוך ביותר בדאטה — שתי מילים, שדות מוקטנים</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · הערות ═══════ -->
+  <section class="sec">
+    <h2><span class="num">7</span>הערות ליישום</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>אפס קבצי תמונה חדשים</h3>
+        <p>מרקם הנייר הוא <code>feTurbulence</code> כ-data URI, ורשת קווי האורך/רוחב היא <code>repeating-linear-gradient</code>. חורי הניקוב בכרטיסי הטיסה הם <code>radial-gradient</code>. הכל CSS טהור — שום asset נוסף להוריד.</p>
+      </div>
+      <div class="note">
+        <h3>65 מדינות, לא 76</h3>
+        <p>ספרתי את <code>js/data.js</code>: 65 מדינות — אירופה 24, אסיה 17, אפריקה 10, דרום אמריקה 7, צפון אמריקה 4, אוקיאניה 3. תיקנתי את המספר בתוכנית.</p>
+      </div>
+      <div class="note">
+        <h3>אוקיאניה עם 3 מדינות</h3>
+        <p>"מסע ביבשת" באוקיאניה ייגמר אחרי 3 דגלים — קצר מדי. או שמוסיפים מדינות לדאטה, או שמאחדים אותה עם אסיה במסעות.</p>
+      </div>
+      <div class="note">
+        <h3>ניגודיות</h3>
+        <p>דיו <code>#1F3A5F</code> על נייר <code>#F4EBD9</code> נותן יחס ניגודיות של כ-9:1 — עובר AAA בנוחות. הלבן-על-תכלת הנוכחי לא עובר אפילו AA בטקסטים הקטנים.</p>
+      </div>
+      <div class="note">
+        <h3>אנימציית החותמת</h3>
+        <p>כאן היא רצה בלולאה כדי שתראה אותה. במשחק היא תרוץ פעם אחת בכל ניחוש נכון, ותיעלם לגמרי תחת <code>prefers-reduced-motion</code>.</p>
+      </div>
+      <div class="note">
+        <h3>מה שלא מוצג</h3>
+        <p>מסך ההגדרות, מסך סיום המסע, ו"דגל היום" — שייכים לשלבים 2-4 בתוכנית. הם ישתמשו באותם רכיבים בדיוק שרואים כאן.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
