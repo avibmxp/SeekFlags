@@ -68,53 +68,11 @@
   margin-block-end: 20px;
 }
 
-.emblem__globe {
-  width: min(42vw, 150px);
+.emblem__logo {
+  width: min(72vw, 260px);
   height: auto;
-  color: var(--gold);
-  overflow: visible;          /* הדגלון חורג מעל המסגרת */
   animation: float-y 5.2s ease-in-out infinite;
-}
-
-/* הרצועה מכילה שני עותקים — הזזה ברוחב עותק אחד = לולאה חלקה */
-.emblem__band { animation: spin-band 22s linear infinite; }
-@keyframes spin-band {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-240px); }
-}
-
-.emblem__pennant {
-  transform-origin: 120px 26px;
-  animation: flag-wave 3s ease-in-out infinite;
-}
-@keyframes flag-wave {
-  0%, 100% { transform: rotate(-4deg); }
-  50%      { transform: rotate(4deg); }
-}
-
-/* ── הכיתוב: חריטת רדיד זהב ──────────────────────────── */
-.emblem__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 9vw, 2.6rem);
-  line-height: 1;
-  margin-block-start: 20px;
-  color: #E8C87C;
-  /* הדגשה בהירה מעל + צל חרוט מתחת = תחושת חריטה */
-  text-shadow:
-    0 1px 0 rgba(255, 235, 180, .5),
-    0 -1px 0 rgba(0, 0, 0, .5),
-    0 4px 12px rgba(0, 0, 0, .45);
-}
-
-.emblem__latin {
-  direction: ltr;
-  unicode-bidi: isolate;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: .5em;
-  margin-inline-start: .5em;   /* מאזן את ה-letter-spacing בתו האחרון */
-  color: rgba(201, 150, 44, .78);
-  margin-block-start: 8px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .35));
 }
 
 .emblem__rule {

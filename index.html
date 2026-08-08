@@ -75,51 +75,9 @@
 
         <span class="emblem__kicker" aria-hidden="true">דרכון בינלאומי</span>
 
-        <!-- הגלובוס בקווי זהב על נייבי — חריטת רדיד על כריכת דרכון -->
-        <svg class="emblem__globe" viewBox="0 0 240 240" aria-hidden="true">
-          <defs>
-            <clipPath id="g-ball"><circle cx="120" cy="120" r="96"/></clipPath>
-          </defs>
-
-          <circle cx="120" cy="120" r="96" fill="none" stroke="currentColor" stroke-width="4" opacity=".92"/>
-          <circle cx="120" cy="120" r="86" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
-
-          <g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5">
-            <line x1="24" y1="120" x2="216" y2="120"/>
-            <path d="M40 78h160M40 162h160"/>
-            <ellipse cx="120" cy="120" rx="34" ry="96"/>
-            <ellipse cx="120" cy="120" rx="66" ry="96"/>
-          </g>
-
-          <!-- רצועת יבשות: שני עותקים זהים ללולאה חלקה -->
-          <g clip-path="url(#g-ball)">
-            <g class="emblem__band" fill="currentColor" opacity=".82">
-              <g>
-                <path d="M32 64c18-7 38-4 48 5s9 20 1 25-8 15-17 17-16-6-22-11-18-10-20-20 5-14 10-16Z"/>
-                <path d="M62 116c11-5 22 3 24 13s-2 24-9 34-9 22-18 20-8-15-8-27-2-15-2-24 5-13 13-16Z"/>
-                <path d="M126 44c23-6 47-2 56 9s6 23-4 29-25 6-39 4-23-2-28-10-8-25 15-32Z"/>
-                <path d="M124 104c15-7 32-2 36 9s-2 21-7 31-6 26-17 27-14-11-16-23-6-19-3-29 2-13 7-15Z"/>
-                <path d="M168 156c13-4 25 0 27 9s-4 17-15 19-20-2-22-10 2-15 10-18Z"/>
-              </g>
-              <g transform="translate(240 0)">
-                <path d="M32 64c18-7 38-4 48 5s9 20 1 25-8 15-17 17-16-6-22-11-18-10-20-20 5-14 10-16Z"/>
-                <path d="M62 116c11-5 22 3 24 13s-2 24-9 34-9 22-18 20-8-15-8-27-2-15-2-24 5-13 13-16Z"/>
-                <path d="M126 44c23-6 47-2 56 9s6 23-4 29-25 6-39 4-23-2-28-10-8-25 15-32Z"/>
-                <path d="M124 104c15-7 32-2 36 9s-2 21-7 31-6 26-17 27-14-11-16-23-6-19-3-29 2-13 7-15Z"/>
-                <path d="M168 156c13-4 25 0 27 9s-4 17-15 19-20-2-22-10 2-15 10-18Z"/>
-              </g>
-            </g>
-          </g>
-
-          <!-- דגלון בפסגה -->
-          <g class="emblem__pennant" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
-            <path d="M120 24V4"/>
-            <path d="M122 8h34l-9 10 9 10h-34Z" fill="currentColor" opacity=".9"/>
-          </g>
-        </svg>
-
-        <span class="emblem__title" aria-hidden="true">מצא את הדגל</span>
-        <span class="emblem__latin" aria-hidden="true">SEEK FLAGS</span>
+        <!-- הלוגו: גלובוס זהב + הכיתוב, הכל בתוך התמונה -->
+        <img class="emblem__logo" src="assets/newLogo.png" alt="" aria-hidden="true"
+             width="1024" height="1536" decoding="async" fetchpriority="high">
       </h1>
 
       <span class="emblem__rule" aria-hidden="true"></span>

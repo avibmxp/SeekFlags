@@ -20,7 +20,9 @@
       "Bash(npm install *)",
       "Bash(node test.js)",
       "mcp__claude_ai_Vercel__list_projects",
-      "Bash(awk '{ print length\\($0\\)-2, $0 }')"
+      "Bash(awk '{ print length\\($0\\)-2, $0 }')",
+      "Bash(where magick *)",
+      "Bash(where convert *)"
     ]
   }
 }
