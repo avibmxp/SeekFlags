@@ -198,7 +198,7 @@
   direction: ltr;
 }
 
-/* ── תחתית: בורר קושי + חזרה ─────────────────────────── */
+/* ── תחתית: חזרה ──────────────────────────────────────── */
 .modes__foot {
   margin-block-start: auto;
   padding-block-start: 12px;
@@ -207,30 +207,3 @@
   justify-items: center;
   animation: rise-in .4s ease-out .3s both;
 }
-
-.seg-wrap { width: 100%; }
-.seg-label { text-align: center; margin-block-end: 7px; }
-
-.seg {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1.5px solid var(--ink-faint);
-  border-radius: var(--r-pill);
-  background: rgba(255, 253, 247, .6);
-}
-.seg button {
-  flex: 1;
-  padding: 8px 4px;
-  border-radius: var(--r-pill);
-  font-size: .86rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  transition: background .18s ease, color .18s ease;
-  touch-action: manipulation;
-}
-.seg button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-.seg button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

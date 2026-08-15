@@ -10,9 +10,6 @@
   const WRONG_COST   = 10;
   const MIN_POINTS   = 10;
 
-  /** מכפיל לפי הקושי של המדינה עצמה, לא לפי הבורר —
-      כך גם ב"הכול" מדינה קשה שווה יותר */
-  const LEVEL_MULT   = { 1: 1, 2: 1.5, 3: 2 };
   const DAILY_MULT   = 2;
 
   const RACE_SECONDS = 60;
@@ -81,7 +78,6 @@
     locked: false,     // חוסם קלט בזמן אנימציות מעבר
 
     mode: 'calm',      // calm | race | journey | daily
-    level: 0,          // 0 = כל רמות הקושי
     continent: null,   // מסע ביבשת בלבד
     journeyTotal: 0,   // כמה מדינות היו ביבשת בתחילת המסע
     newStamps: 0,      // חותמות חדשות בסבב הנוכחי
@@ -147,16 +143,15 @@
   }
 
   /* ── חפיסה ───────────────────────────────────────────── */
-  /** הבורר מסנן לפי רמת קושי, והמסע מסנן לפי יבשת */
+  /** המסע מסנן לפי יבשת */
   function deckSource() {
     return COUNTRIES.filter(c =>
-      (!state.level || c.level === state.level) &&
       (!state.continent || c.continent === state.continent));
   }
 
   function refillDeck() {
     const pool = deckSource();
-    // רשת ביטחון: צירוף קושי+יבשת שמחזיר ריק לא ישאיר את המשחק בלי קלפים
+    // רשת ביטחון: סינון שמחזיר ריק לא ישאיר את המשחק בלי קלפים
     state.deck = pool.length ? pool.slice() : COUNTRIES.slice();
 
     for (let i = state.deck.length - 1; i > 0; i--) {
@@ -291,8 +286,7 @@
   function roundPoints() {
     const raw = BASE_POINTS - state.hintsUsed * HINT_COST - state.wrongs * WRONG_COST;
     const base = Math.max(MIN_POINTS, raw);
-    const mult = (LEVEL_MULT[state.current && state.current.level] || 1) *
-                 (state.mode === 'daily' ? DAILY_MULT : 1);
+    const mult = state.mode === 'daily' ? DAILY_MULT : 1;
     return Math.round(base * mult);
   }
 
@@ -663,8 +657,6 @@
     const s = Store.settings();
     FX.setMuted(s.muted);
     document.documentElement.classList.toggle('no-motion', s.reduceMotion);
-    state.level = s.level || 0;
-    paintLevelSeg();
   }
 
   function renderSettings() {
@@ -686,12 +678,6 @@
     resetArmed = false;
     $('set-reset').classList.remove('is-confirming');
     $('set-reset-desc').textContent = 'מוחק את כל החותמות והשיאים';
-  }
-
-  function paintLevelSeg() {
-    $('seg-level').querySelectorAll('button').forEach(b => {
-      b.setAttribute('aria-pressed', String(Number(b.dataset.level) === state.level));
-    });
   }
 
   /* ── חיווט אירועים ───────────────────────────────────── */
@@ -740,15 +726,6 @@
     if (btn) startGame('journey', btn.dataset.continent);
   });
   $('btn-continents-back').addEventListener('click', showModes);
-
-  $('seg-level').addEventListener('click', e => {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    state.level = Number(btn.dataset.level) || 0;
-    Store.saveSettings({ level: state.level });
-    paintLevelSeg();
-    FX.sound('key');
-  });
 
   $('btn-game-back').addEventListener('click', showModes);
 

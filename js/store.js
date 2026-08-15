@@ -88,7 +88,7 @@
   }
 
   /* ── הגדרות ──────────────────────────────────────────── */
-  const DEFAULT_SETTINGS = { v: 1, muted: false, reduceMotion: false, level: 0 };
+  const DEFAULT_SETTINGS = { v: 1, muted: false, reduceMotion: false };
 
   function settings() {
     return Object.assign({}, DEFAULT_SETTINGS, readJSON(KEYS.settings, null));
