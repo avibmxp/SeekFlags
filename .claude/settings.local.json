@@ -22,7 +22,15 @@
       "mcp__claude_ai_Vercel__list_projects",
       "Bash(awk '{ print length\\($0\\)-2, $0 }')",
       "Bash(where magick *)",
-      "Bash(where convert *)"
+      "Bash(where convert *)",
+      "Bash(cd \"d:/Projects/Games/SeekFlags\" && sed -i -E \"s/, level: [0-9]+ \\\\}/ }/g\" js/data.js && grep -c \"level:\" js/data.js)",
+      "Bash(gh repo *)",
+      "Bash(git add *)",
+      "Bash(git push *)",
+      "Bash(git ls-remote *)"
+    ],
+    "additionalDirectories": [
+      "d:\\Projects\\Games\\SeekFlags\\js"
     ]
   }
 }
